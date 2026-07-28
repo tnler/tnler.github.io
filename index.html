@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tyler — AI Automation for Michigan Small Businesses</title>
+  <meta name="description" content="AI automations for Michigan small businesses: instant lead replies, missed-call text-back, automated review requests. Fixed prices, builds from $1,000, local builder.">
+  <meta name="theme-color" content="#060a14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%235ab0ff'/%3E%3Ccircle cx='50' cy='50' r='19' fill='%23060a14'/%3E%3C/svg%3E">
+  <!-- Hand-written single file. No build step, no trackers, no external requests. -->
+  <style>
+    :root {
+      --bg: #060a14;
+      --bg-2: #0c1322;
+      --text: #eef3ff;
+      --muted: #93a6cc;
+      --accent: #5ab0ff;
+      --accent-2: #7ee0a0;
+      --accent-ink: #04233f;
+
+      /* liquid-glass surfaces */
+      --glass: rgba(20,29,51,0.55);
+      --glass-strong: rgba(13,20,37,0.74);
+      --glass-brd: rgba(255,255,255,0.10);
+      --hi: inset 0 1px 0 rgba(255,255,255,0.14);
+      --blur: saturate(170%) blur(22px);
+      --line: rgba(255,255,255,0.09);
+
+      /* elevation */
+      --sh-1: 0 6px 22px rgba(0,0,0,0.40);
+      --sh-2: 0 16px 48px rgba(0,0,0,0.55);
+
+      /* geometry + motion */
+      --r-lg: 22px; --r-md: 16px; --r-sm: 12px;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 620px at 50% -12%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 62%),
+        radial-gradient(900px 500px at 100% 110%, color-mix(in srgb, var(--accent-2) 8%, transparent), transparent 55%),
+        var(--bg);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.5;
+    }
+    ::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+    a { color: var(--accent); }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    section[id] { scroll-margin-top: 96px; }
+
+    /* motion primitives */
+    @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(0.99); } to { opacity: 1; transform: none; } }
+    @keyframes softpulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+    /* ---------- Top bar (floating glass pill) ---------- */
+    .topbar { position: sticky; top: 0; z-index: 100; padding: 12px 0 6px; }
+    .topbar-in {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 8px 8px 16px;
+      background: var(--glass-strong); border: 1px solid var(--glass-brd); border-radius: 999px;
+      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+      box-shadow: var(--sh-1), var(--hi);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--text); text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%; flex: 0 0 11px;
+      background: radial-gradient(120% 120% at 30% 20%, color-mix(in srgb, var(--accent) 100%, #fff 14%), var(--accent));
+      box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: 999px; padding: 13px 22px;
+      font-family: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer;
+      transition: transform 0.15s var(--spring), filter 0.2s, border-color 0.2s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: var(--accent); color: var(--accent-ink);
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 35%, transparent), var(--hi);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost {
+      background: var(--glass); color: var(--text); border: 1px solid var(--glass-brd);
+      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+      box-shadow: var(--sh-1), var(--hi);
+    }
+    .btn-ghost:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .btn-sm { padding: 9px 16px; font-size: 13px; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 78px 0 30px; text-align: center; }
+    .hero .kicker { animation: rise 0.6s var(--spring) both; }
+    .hero h1 { animation: rise 0.6s var(--spring) 0.06s both; }
+    .hero .lede { animation: rise 0.6s var(--spring) 0.14s both; }
+    .hero .cta-row { animation: rise 0.6s var(--spring) 0.22s both; }
+    .hero .facts { animation: rise 0.6s var(--spring) 0.30s both; }
+    .kicker {
+      margin: 0; color: var(--accent); font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.2px;
+    }
+    .hero h1 {
+      margin: 14px auto 0; max-width: 820px;
+      font-size: clamp(34px, 6.4vw, 58px); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em;
+    }
+    .hl {
+      background: linear-gradient(92deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lede {
+      margin: 18px auto 0; max-width: 640px;
+      color: var(--muted); font-size: clamp(16px, 2.1vw, 19px); line-height: 1.6;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+    .facts {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      list-style: none; padding: 0; margin: 30px 0 0;
+    }
+    .facts li {
+      background: var(--glass); border: 1px solid var(--glass-brd); border-radius: 999px;
+      backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+      box-shadow: var(--sh-1), var(--hi);
+      padding: 9px 15px; font-size: 13px; font-weight: 600; color: var(--muted);
+    }
+    .facts b { color: var(--text); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* ---------- Sections ---------- */
+    .section { padding: 58px 0 6px; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 30px; }
+    .sec-head h2 { font-size: clamp(26px, 4vw, 34px); font-weight: 800; margin: 8px 0 10px; }
+    .intro { color: var(--muted); margin: 0; line-height: 1.6; font-size: 15px; }
+
+    /* ---------- Service cards + flow diagrams ---------- */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .svc {
+      display: flex; flex-direction: column;
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+      border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px;
+      box-shadow: var(--hi);
+      transition: transform 0.25s var(--spring), border-color 0.25s;
+    }
+    @media (hover: hover) {
+      .svc:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+    }
+    .svc h3 { font-size: 17px; font-weight: 800; margin: 0 0 12px; }
+    .flow { display: flex; flex-direction: column; margin: 0 0 14px; }
+    .node {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: var(--r-sm);
+      padding: 9px 12px; font-size: 13px; line-height: 1.45; color: var(--text);
+    }
+    .node .tag {
+      display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 0.7px;
+      text-transform: uppercase; margin-bottom: 2px; color: var(--muted);
+    }
+    .node.ai {
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .node.ai .tag { color: var(--accent); }
+    .node.result { border-color: color-mix(in srgb, var(--accent-2) 32%, transparent); }
+    .node.result .tag { color: var(--accent-2); }
+    .arrow { align-self: center; position: relative; width: 1px; height: 18px; background: rgba(255,255,255,0.22); }
+    .arrow::after {
+      content: ''; position: absolute; left: 50%; bottom: 1px; width: 6px; height: 6px;
+      border-right: 1px solid rgba(255,255,255,0.4); border-bottom: 1px solid rgba(255,255,255,0.4);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .outcome { margin: auto 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+    .outcome b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+    /* ---------- Why me ---------- */
+    .why {
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+      border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px;
+      box-shadow: var(--hi);
+    }
+    .why .ico {
+      width: 40px; height: 40px; border-radius: 12px; margin-bottom: 13px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      box-shadow: var(--hi);
+    }
+    .why h3 { font-size: 16px; font-weight: 800; margin: 0 0 7px; }
+    .why p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .ext { color: var(--accent); font-weight: 700; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+    .ext:hover { border-bottom-color: var(--accent); }
+
+    /* ---------- Pricing ---------- */
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .price-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+      border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px;
+      box-shadow: var(--hi);
+    }
+    .plan-name { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px; color: var(--muted); }
+    .price {
+      margin: 8px 0 2px; font-size: clamp(34px, 5vw, 42px); font-weight: 800; letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums; line-height: 1.05;
+    }
+    .price .from { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-right: 4px; }
+    .price .per { font-size: 17px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+    .price-sub { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+    .plan-list { list-style: none; padding: 0; margin: 0; }
+    .plan-list li {
+      position: relative; padding: 10px 0 10px 26px; border-top: 1px solid var(--line);
+      font-size: 14px; line-height: 1.5;
+    }
+    .plan-list li::before {
+      content: ''; position: absolute; left: 2px; top: 15px; width: 11px; height: 6px;
+      border-left: 2px solid var(--accent-2); border-bottom: 2px solid var(--accent-2);
+      transform: rotate(-45deg);
+    }
+
+    /* ---------- Pilot offer ---------- */
+    .pilot {
+      margin-top: 16px; padding: 26px 24px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, rgba(255,255,255,0.03)), rgba(255,255,255,0.02));
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: var(--r-lg);
+      box-shadow: var(--hi), 0 0 44px color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+    .pilot-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: color-mix(in srgb, var(--accent) 20%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      border-radius: 999px; padding: 5px 13px; font-size: 12px; font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .pilot-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); animation: softpulse 1.8s var(--ease) infinite; }
+    .pilot h3 { font-size: 20px; font-weight: 800; margin: 13px 0 8px; }
+    .pilot p { margin: 0 0 18px; max-width: 660px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+
+    /* ---------- Contact ---------- */
+    .contact-panel {
+      text-align: center; padding: 50px 24px; border-radius: 26px;
+      background:
+        radial-gradient(620px 300px at 50% -30%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 72%),
+        linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      box-shadow: var(--hi), var(--sh-1);
+    }
+    .contact-panel h2 { font-size: clamp(24px, 4vw, 32px); font-weight: 800; margin: 0 0 12px; }
+    .contact-panel .intro { max-width: 560px; margin: 0 auto 26px; }
+    .email-plain { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; }
+    .email-plain a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .email-plain a:hover { text-decoration: underline; }
+
+    /* ---------- Footer ---------- */
+    .foot { text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.8; padding: 44px 20px 46px; }
+    .foot a { color: var(--muted); }
+    .foot a:hover { color: var(--accent); }
+
+    @media (max-width: 480px) {
+      .hero { padding-top: 58px; }
+      .section { padding-top: 46px; }
+      .btn { width: 100%; }
+      .btn-sm { width: auto; }
+      .topbar-in { padding-left: 13px; }
+    }
+
+    /* ---------- Accessibility — graceful degradation ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .topbar-in, .btn-ghost, .facts li {
+        background: var(--bg-2) !important;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="topbar-in">
+        <a class="brand" href="#top"><span class="brand-dot"></span>Tyler · AI Automation</a>
+        <a class="btn btn-primary btn-sm" href="mailto:tyler.jaron10@gmail.com?subject=AI%20automation%20for%20my%20business">Email me</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">Michigan · HVAC &amp; trades · med spas · dental · law offices</p>
+        <h1>I build AI automations for <span class="hl">Michigan small businesses</span>.</h1>
+        <p class="lede">Answer every web lead in under a minute. Text back every missed call. Turn finished jobs into Google reviews. Built once at a fixed price — then it runs while you work.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:tyler.jaron10@gmail.com?subject=AI%20automation%20for%20my%20business">Email me — free 20-minute call</a>
+          <a class="btn btn-ghost" href="#build">See what I build</a>
+        </div>
+        <ul class="facts">
+          <li>Builds from <b>$1,000</b></li>
+          <li>Care plan from <b>$250/mo</b></li>
+          <li><b>2</b> free pilot slots open</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ WHAT I BUILD ============ -->
+    <section class="section" id="build">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">What I build</p>
+          <h2>Three automations that pay for themselves</h2>
+          <p class="intro">Each one wires into the tools you already use — your phones, website, CRM, and booking system. Nothing new for your staff to learn.</p>
+        </div>
+        <div class="grid-3">
+
+          <article class="svc">
+            <h3>Instant lead reply</h3>
+            <div class="flow">
+              <div class="node"><span class="tag">Trigger</span>Someone fills out the contact form on your website</div>
+              <div class="arrow"></div>
+              <div class="node ai"><span class="tag">AI step</span>AI writes a personal reply and files the lead in your CRM</div>
+              <div class="arrow"></div>
+              <div class="node result"><span class="tag">Result</span>Prospect hears back in under 60 seconds — any hour</div>
+            </div>
+            <p class="outcome">Jobs go to whoever answers first. When a <b>$6,000</b> install inquiry lands at 9 pm, your reply goes out at 9:01 — while the other shops' voicemail is still talking.</p>
+          </article>
+
+          <article class="svc">
+            <h3>Missed-call text-back</h3>
+            <div class="flow">
+              <div class="node"><span class="tag">Trigger</span>A call rings out while you're on a job</div>
+              <div class="arrow"></div>
+              <div class="node ai"><span class="tag">AI step</span>AI texts the caller back within seconds and asks what they need</div>
+              <div class="arrow"></div>
+              <div class="node result"><span class="tag">Result</span>They book with you instead of dialing the next shop</div>
+            </div>
+            <p class="outcome">Every missed call is a customer holding a phone, ready to spend. If your average job is <b>$400</b>, catching one missed call a month more than covers the care plan.</p>
+          </article>
+
+          <article class="svc">
+            <h3>Review requests on autopilot</h3>
+            <div class="flow">
+              <div class="node"><span class="tag">Trigger</span>You mark a job done</div>
+              <div class="arrow"></div>
+              <div class="node ai"><span class="tag">AI step</span>AI sends a short, personal review request at the right moment</div>
+              <div class="arrow"></div>
+              <div class="node result"><span class="tag">Result</span>Fresh Google reviews, week after week</div>
+            </div>
+            <p class="outcome">Reviews decide who shows up in Google's map pack, and the map pack is where locals actually call from. Steady reviews are the cheapest leads you'll ever get.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY ME ============ -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Straight answers</p>
+          <h2>Why hire me</h2>
+        </div>
+        <div class="grid-3">
+
+          <article class="why">
+            <div class="ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 4v3M15 4v3M9 17v3M15 17v3M4 9h3M4 15h3M17 9h3M17 15h3"/></svg>
+            </div>
+            <h3>The AI runs on my own hardware</h3>
+            <p>I run the models on a machine I own and manage — not rented cloud seats. Your customer data never leaves that machine, and there are no per-message AI fees quietly padding your bill.</p>
+          </article>
+
+          <article class="why">
+            <div class="ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18M6.5 6.8h.01M9.3 6.8h.01"/></svg>
+            </div>
+            <h3>I ship real software</h3>
+            <p><a class="ext" href="./skyward/" target="_blank" rel="noopener">Skyward</a> is a live flight-tracking web app I designed, built, and host myself. Open it right now and poke around — that's the finish quality your build gets.</p>
+          </article>
+
+          <article class="why">
+            <div class="ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.2-3.4-7-6.9-7-10.5a7 7 0 1 1 14 0C19 14.1 16.2 17.6 12 21z"/><circle cx="12" cy="10.5" r="2.5"/></svg>
+            </div>
+            <h3>Michigan-local, fixed prices</h3>
+            <p>No agency markup, no account managers, no hourly meter. One builder, a fixed quote in writing, and the same person on the phone when you need a change.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Pricing</p>
+          <h2>Fixed prices, in writing</h2>
+          <p class="intro">No hourly billing, no surprise invoices. We talk for 20 minutes, you get a number, the number doesn't move.</p>
+        </div>
+        <div class="pricing-grid">
+
+          <article class="price-card">
+            <p class="plan-name">The build</p>
+            <p class="price"><span class="from">from</span>$1,000</p>
+            <p class="price-sub">One automation, installed and working. Fixed quote after a free 20-minute call.</p>
+            <ul class="plan-list">
+              <li>Free 20-minute call first — then a fixed price in writing</li>
+              <li>Wired into your existing phones, website, CRM, or booking tool</li>
+              <li>Tested against real jobs before it goes live</li>
+              <li>You own it outright — accounts, logins, everything</li>
+            </ul>
+          </article>
+
+          <article class="price-card">
+            <p class="plan-name">The care plan</p>
+            <p class="price"><span class="from">from</span>$250<span class="per">/mo</span></p>
+            <p class="price-sub">Optional. Keeps the automation healthy after launch. Month to month.</p>
+            <ul class="plan-list">
+              <li>Monitoring — I usually know it broke before you do</li>
+              <li>Fixes when your other software or an API changes underneath it</li>
+              <li>A monthly plain-English report: what ran, what it caught</li>
+              <li>Cancel anytime — everything I built stays yours</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <aside class="pilot">
+          <span class="pilot-badge"><span class="dot"></span>2 pilot slots open</span>
+          <h3>Free pilot builds for two Michigan businesses</h3>
+          <p>I'm building my portfolio of local case studies, so the first two Michigan businesses get a full build at no charge. The trade: we measure the results together, and I publish a short written case study with your business name on it. Two slots, then this offer comes down.</p>
+          <a class="btn btn-ghost" href="mailto:tyler.jaron10@gmail.com?subject=Pilot%20slot%20for%20my%20business">Ask about a pilot slot</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <p class="kicker">Contact</p>
+          <h2>Tell me what eats your week</h2>
+          <p class="intro">One email is enough. Describe the annoying part — missed calls, slow lead follow-up, chasing reviews — and I'll reply within one business day with what I'd build and a fixed price.</p>
+          <a class="btn btn-primary" href="mailto:tyler.jaron10@gmail.com?subject=AI%20automation%20for%20my%20business">Email me — free 20-minute call</a>
+          <p class="email-plain">or write directly: <a href="mailto:tyler.jaron10@gmail.com">tyler.jaron10@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    Tyler · Michigan · <a href="mailto:tyler.jaron10@gmail.com">tyler.jaron10@gmail.com</a><br>
+    This site is one hand-written HTML file. No trackers, no cookies, nothing to accept.
+  </footer>
+
+</body>
+</html>

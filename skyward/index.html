@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <title>Skyward — Flight Tracker & Spotting Logbook</title>
+  <meta name="description" content="A free flight tracker and plane-spotting logbook. Live aircraft overhead, weather, and a pilot's toolkit — installs to your phone, no account." />
+  <meta name="theme-color" content="#060a14" />
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('skyward.theme') || 'lavender'; } catch (e) {}</script>
+
+  <!-- iOS "Add to Home Screen" -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Skyward" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Leaflet map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- MAP -->
+    <section class="tab-panel is-active" id="panel-map">
+      <div id="map"></div>
+      <div class="map-ui">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-ico">⌕</span>
+            <input id="search-in" type="search" inputmode="search" placeholder="Search city, airport, or flight #" autocomplete="off" spellcheck="false" />
+            <button id="search-clear" class="search-clear hidden" aria-label="Clear search">×</button>
+          </div>
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+        <div class="map-controls">
+          <button id="btn-locate" class="pill" title="Center on my location">◎ Near me</button>
+          <button id="btn-filter" class="pill" title="Filter aircraft">⚑ Filter</button>
+          <div id="status" class="pill status">Locating…</div>
+        </div>
+        <button id="btn-rescan" class="rescan hidden">⟳ Search this area</button>
+      </div>
+      <button id="btn-sky" class="fab" title="Point at the sky">🔭</button>
+      <div id="filter-sheet" class="sheet hidden"></div>
+      <div id="detail" class="detail-card hidden"></div>
+
+      <!-- RIDE-ALONG HUD (visible only while riding a flight) -->
+      <div id="ridehud" class="ridehud">
+        <div class="ride-top">
+          <button id="ride-exit" class="pill">✕ End ride</button>
+          <div class="ride-id">
+            <div class="r-cs" id="ride-cs">—</div>
+            <div class="r-sub" id="ride-sub"></div>
+          </div>
+          <div id="ride-photo" class="ride-photo hidden"></div>
+        </div>
+        <div id="ride-status" class="ride-status hidden"></div>
+        <div id="ride-hop" class="ride-hop hidden"></div>
+        <div class="ride-strip">
+          <div class="rs-cell"><span>Altitude</span><b id="ride-alt">—</b></div>
+          <div class="rs-cell"><span>Speed</span><b id="ride-spd">—</b></div>
+          <div class="rs-cell"><span>Vertical</span><b id="ride-vs">—</b></div>
+          <div class="rs-cell"><span>Heading</span><b id="ride-hdg">—</b></div>
+          <div class="rs-cell"><span>Phase</span><b id="ride-phase">—</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERHEAD -->
+    <section class="tab-panel" id="panel-overhead">
+      <header class="panel-head">
+        <h1>Overhead now</h1>
+        <p class="sub" id="overhead-sub">Planes near you, closest first</p>
+      </header>
+      <div id="overhead-list" class="list"></div>
+    </section>
+
+    <!-- WEATHER -->
+    <section class="tab-panel" id="panel-wx">
+      <header class="panel-head">
+        <h1>Weather</h1>
+        <p class="sub" id="wx-sub">Detroit Metro · KDTW</p>
+      </header>
+      <div id="wx-body" class="wx-body"><div class="empty">Loading conditions…</div></div>
+    </section>
+
+    <!-- LOGBOOK (+ pilot tools) -->
+    <section class="tab-panel" id="panel-log">
+      <header class="panel-head">
+        <h1>Logbook</h1>
+        <p class="sub">Your spotting journal</p>
+      </header>
+      <div class="segmented" id="log-seg">
+        <button class="seg on" data-view="journal">Journal</button>
+        <button class="seg" data-view="tools">Tools</button>
+      </div>
+      <div id="log-journal">
+        <div id="log-stats" class="stats-grid"></div>
+        <div id="log-list" class="list"></div>
+      </div>
+      <div id="log-tools" class="hidden">
+        <div class="card">
+          <h2>Phonetic speller</h2>
+          <p class="hint">Type a callsign or word — get the NATO alphabet.</p>
+          <input id="phon-in" type="text" placeholder="e.g. N628TS" autocomplete="off" autocapitalize="characters" />
+          <div id="phon-out" class="phon-out"></div>
+        </div>
+        <div class="card">
+          <h2>METAR decoder</h2>
+          <p class="hint">Paste a raw METAR — get it in plain English. Works offline.</p>
+          <textarea id="metar-in" rows="3" placeholder="METAR KDTW 110653Z 03005KT 10SM FEW015 BKN035 21/18 A2997"></textarea>
+          <button id="metar-btn" class="btn">Decode</button>
+          <div id="metar-out" class="metar-out"></div>
+        </div>
+        <div class="card">
+          <h2>NATO alphabet</h2>
+          <div id="nato-ref" class="nato-ref"></div>
+        </div>
+        <p class="about" id="pilot-about">Home field: Detroit Metro (KDTW) · data from airplanes.live, hexdb.io &amp; weather.gov · your logbook stays on this device.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="tab-panel" id="panel-settings">
+      <header class="panel-head">
+        <h1>Settings</h1>
+        <p class="sub">Make Skyward yours</p>
+      </header>
+      <div id="settings-body"></div>
+    </section>
+
+    <!-- TAB BAR -->
+    <nav class="tabbar">
+      <button class="tab is-active" data-tab="map"><span class="ico">🛩</span><span>Map</span></button>
+      <button class="tab" data-tab="overhead"><span class="ico">📡</span><span>Overhead</span></button>
+      <button class="tab" data-tab="wx"><span class="ico">⛅</span><span>Weather</span></button>
+      <button class="tab" data-tab="log"><span class="ico">📔</span><span>Logbook</span></button>
+      <button class="tab" data-tab="settings"><span class="ico">⚙️</span><span>Settings</span></button>
+    </nav>
+
+    <!-- SKY VIEW (point-at-the-sky finder) -->
+    <div id="skyview" class="skyview hidden">
+      <div class="sky-grad"></div>
+      <div class="sky-horizon"></div>
+      <div id="sky-ticks" class="sky-ticks"></div>
+      <div id="sky-field" class="sky-field"></div>
+      <div class="sky-crosshair"><span></span><span></span></div>
+      <div class="sky-top">
+        <div class="sky-top-left">
+          <button id="sky-close" class="pill">✕ Close</button>
+          <button id="sky-flip" class="pill" title="Flip vertical orientation">⇅ Flip</button>
+        </div>
+        <div id="sky-head" class="pill status">Point at the sky</div>
+      </div>
+      <div id="sky-target" class="sky-target hidden"></div>
+      <div id="sky-hint" class="sky-hint">Hold your phone up and pan across the sky to spot planes overhead.</div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
