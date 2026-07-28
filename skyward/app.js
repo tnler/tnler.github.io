@@ -366,15 +366,20 @@ async function enrichAircraft(a) {
   } catch (_) {}
 }
 
-/* ---------- aircraft photos (planespotters.net — free, CORS-friendly, credited) ---------- */
+/* ---------- aircraft photos (planespotters.net, credited) ----------
+   Routed through the skyward-photos Worker: planespotters now rejects any
+   User-Agent without a contact URL, and a browser can't set User-Agent on
+   fetch(), so calling the API directly from this page always 403s. The Worker
+   adds a compliant UA and the CORS headers. Source: projects/skyward-photos. */
+const PHOTO_API = 'https://skyward-photos.tyler-jaron10.workers.dev';
 const photoCache = new Map();   // hex -> {src, link, credit} | null (null = known no photo)
 async function getPhoto(a) {
   if (photoCache.has(a.hex)) return photoCache.get(a.hex);
   let out = null;
   try {
-    let j = await fetch(`https://api.planespotters.net/pub/photos/hex/${encodeURIComponent(a.hex)}`).then((r) => r.ok ? r.json() : null).catch(() => null);
+    let j = await fetch(`${PHOTO_API}/hex/${encodeURIComponent(a.hex)}`).then((r) => r.ok ? r.json() : null).catch(() => null);
     if ((!j || !(j.photos || []).length) && a.r) {
-      j = await fetch(`https://api.planespotters.net/pub/photos/reg/${encodeURIComponent(a.r)}`).then((r) => r.ok ? r.json() : null).catch(() => null);
+      j = await fetch(`${PHOTO_API}/reg/${encodeURIComponent(a.r)}`).then((r) => r.ok ? r.json() : null).catch(() => null);
     }
     const p = j && (j.photos || [])[0];
     if (p) {
