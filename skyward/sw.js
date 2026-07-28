@@ -1,6 +1,6 @@
 // Skyward service worker — offline app shell.
 // Live flight data is always fetched fresh (never cached); the shell + logbook work offline.
-const CACHE = 'skyward-v7';
+const CACHE = 'skyward-v8';
 const SHELL = [
   './',
   './index.html',
@@ -28,7 +28,7 @@ self.addEventListener('fetch', (e) => {
   // Never cache live APIs — always go to network.
   if (url.includes('airplanes.live') || url.includes('hexdb.io') || url.includes('weather.gov') ||
       url.includes('nominatim') || url.includes('openstreetmap') || url.includes('cartocdn') || url.includes('tile') ||
-      url.includes('planespotters') || url.includes('plnspttrs')) {
+      url.includes('planespotters') || url.includes('plnspttrs') || url.includes('skyward-photos')) {
     return; // default network behavior
   }
   // Cache-first for the app shell.
