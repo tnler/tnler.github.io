@@ -371,7 +371,7 @@ async function enrichAircraft(a) {
    User-Agent without a contact URL, and a browser can't set User-Agent on
    fetch(), so calling the API directly from this page always 403s. The Worker
    adds a compliant UA and the CORS headers. Source: projects/skyward-photos. */
-const PHOTO_API = 'https://skyward-photos.tyler-jaron10.workers.dev';
+const PHOTO_API = 'https://skyward-photos.flightfinder.workers.dev';
 const photoCache = new Map();   // hex -> {src, link, credit} | null (null = known no photo)
 async function getPhoto(a) {
   if (photoCache.has(a.hex)) return photoCache.get(a.hex);
