@@ -3,340 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlopSoftware · Got an idea? I'll build it.</title>
-<meta name="description" content="Tyler, founder of SlopSoftware. AI assistants, automations, apps and games. Free call, fixed price, then I build it.">
-<meta property="og:title" content="Got an idea? I'll build it.">
-<meta property="og:description" content="AI assistants, automations, apps and games. Free call, fixed price, then I build it.">
-<meta property="og:image" content="https://tnler.github.io/media/og.jpg">
-<meta name="theme-color" content="#0b0716">
-<link rel="icon" href="./slopsoftware/icon.png">
-<link rel="preload" as="image" href="./media/epic.jpg">
+<title>SLOPSOFTWARE — you are doing work a machine should do</title>
+<meta name="description" content="I build AI assistants, automations and tools for businesses. Free call, fixed price, yours forever.">
+<meta property="og:title" content="You are doing work a machine should do.">
+<meta property="og:description" content="I build the machine. Free call, fixed price, yours forever.">
+<meta property="og:image" content="https://tnler.github.io/og.png">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23eee' stroke-width='3'/%3E%3Cpath d='M32 6v52M6 32h52' stroke='%23eee' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chango&family=Cinzel:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--night:#0b0716;--night2:#140d26;--violet:#b48cff;--slop:#9be23c;--deep:#4f9a14;--bone:#f1ecf8;--halo:#ffcf4a;--dim:#a99fc0;
-  --glass:rgba(32,20,60,.42);--line:rgba(220,200,255,.14);
-  --display:"Chango",Impact,sans-serif;--serif:"Cinzel",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--bounce:cubic-bezier(.34,1.56,.64,1)}
+:root{--k:#050505;--k2:#0d0d0d;--w:#ededed;--dim:#7a7a7a;--faint:#2a2a2a;--line:rgba(237,237,237,.12);
+  --chrome:linear-gradient(180deg,#ffffff 0%,#d9d9d9 22%,#8c8c8c 48%,#f4f4f4 52%,#9a9a9a 78%,#e8e8e8 100%);
+  --disp:"Syncopate",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--bone);font:18px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body,main{max-width:100vw}
+body{margin:0;background:var(--k);color:var(--w);font:400 15px/1.7 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;
+  background-image:radial-gradient(#fff 1px,transparent 1px);background-size:4px 4px}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--halo);outline-offset:4px;border-radius:10px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-img{display:block;max-width:100%}
+::selection{background:var(--w);color:var(--k)}
+:focus-visible{outline:1px solid var(--w);outline-offset:4px}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+.lbl{font:500 11px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
 
-/* nav */
-nav.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;transition:background .3s}
-nav.top.solid{background:rgba(11,7,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 18px var(--display)}
-.logo img{width:38px;height:38px;border-radius:50%}
-.logo span{color:var(--slop)}.logo small{font:800 11px var(--serif);letter-spacing:.32em}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;mix-blend-mode:difference}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font:700 13px var(--disp);letter-spacing:.32em;text-decoration:none}
+header nav{display:flex;gap:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+header nav a{text-decoration:none;opacity:.75}header nav a:hover{opacity:1}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;font:800 17px var(--body);text-decoration:none;border-radius:999px;padding:17px 30px;transition:transform .25s var(--bounce),box-shadow .25s;border:0;cursor:pointer}
-.btn:hover{transform:translateY(-3px) scale(1.03)}.btn:active{transform:scale(.96)}
-.btn.goo{background:var(--slop);color:#122300;box-shadow:0 6px 0 var(--deep),0 18px 50px -10px rgba(155,226,60,.6)}
-.btn.goo:hover{box-shadow:0 9px 0 var(--deep),0 24px 60px -8px rgba(155,226,60,.8)}
-.btn.glass{color:var(--bone);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.btn.glass:hover{background:rgba(255,255,255,.14)}
-.btn.sm{padding:11px 20px;font-size:15px;box-shadow:0 4px 0 var(--deep)}
+.btn{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font:500 13px var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  padding:18px 26px;border:1px solid var(--w);background:var(--w);color:var(--k);transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--w)}
+.btn i{font-style:normal;transition:transform .25s}.btn:hover i{transform:translateX(5px)}
+.btn.ghost{background:transparent;color:var(--w);border-color:var(--line)}.btn.ghost:hover{border-color:var(--w)}
 
-/* hero: real sky photo + live stars */
-.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:center}
-.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#epic{opacity:0;transition:opacity 1.2s ease}#epic.on{opacity:1}
-@keyframes drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
-#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,22,.72) 0%,rgba(11,7,22,.3) 48%,rgba(11,7,22,0) 70%),linear-gradient(180deg,rgba(11,7,22,0) 60%,var(--night) 100%);pointer-events:none}
-.hero-in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:110px 24px 90px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
-.hero h1{font:400 clamp(46px,6.4vw,94px)/.98 var(--display);margin:0;text-shadow:0 6px 40px rgba(11,7,22,.6)}
-.hero h1 em{font-style:normal;color:var(--slop)}
-.hero p{font-size:clamp(18px,1.6vw,22px);color:#ddd6ec;max-width:28em;margin:24px 0 36px;text-shadow:0 2px 20px rgba(11,7,22,.8)}
-.ctas{display:flex;gap:14px;flex-wrap:wrap}
-.tag{font:800 12px var(--serif);letter-spacing:.3em;color:#cbbfe6;margin:0 0 22px;display:flex;align-items:center;gap:12px}
-.tag::before{content:"";width:28px;height:2px;background:var(--slop)}
-.blob{position:relative;justify-self:end;width:min(340px,70vw);margin-top:18vh;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:hover 5s ease-in-out infinite}
-@keyframes hover{50%{transform:translateY(-16px)}}
-.blob svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45)) drop-shadow(0 0 70px rgba(155,226,60,.25))}
-.bubble{position:absolute;right:-2%;top:4%;background:var(--bone);color:var(--night);font:800 15px var(--body);padding:10px 16px;border-radius:18px 18px 18px 4px;transform-origin:0 100%;transform:scale(0);transition:transform .35s var(--bounce);white-space:nowrap}
-.bubble.on{transform:scale(1)}
-#body{transform-origin:500px 870px;transform-box:view-box}
-#halo{transform-origin:500px 96px;transform-box:view-box;animation:float 3.2s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-14px) rotate(3deg)}}
-#eyes{transform-origin:500px 476px;transform-box:view-box}
-.scroll{position:absolute;left:50%;bottom:26px;z-index:3;transform:translateX(-50%);width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--bone);animation:wheel 1.8s infinite}
-@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+/* corner ticks (Y2K UI chrome) */
+.frame{position:relative}
+.frame::before,.frame::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--dim)}
+.frame::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:38px}
+h1{font:700 clamp(34px,5.4vw,78px)/1.02 var(--disp);letter-spacing:-.02em;text-transform:uppercase;margin:0}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(15px,1.3vw,18px);color:#bdbdbd;max-width:34em;margin:30px 0 40px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.sigil{justify-self:center;width:min(440px,80vw);aspect-ratio:1;position:relative;perspective:900px}
+.sigil svg{width:100%;height:100%;overflow:visible}
+.ring{transform-origin:50% 50%;transform-box:fill-box}
+.spin1{animation:spin 38s linear infinite}.spin2{animation:spin 26s linear infinite reverse}.spin3{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb{position:absolute;inset:23%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0%,#cfcfcf 14%,#6d6d6d 42%,#1a1a1a 70%,#000 100%);
+  box-shadow:0 0 80px rgba(255,255,255,.08),inset -18px -24px 50px rgba(0,0,0,.7);animation:breathe 7s ease-in-out infinite}
+.orb::after{content:"";position:absolute;inset:8% 30% 62% 14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),transparent);filter:blur(2px)}
+@keyframes breathe{50%{transform:scale(1.035)}}
+.coords{position:absolute;font-size:10px;letter-spacing:.2em;color:var(--dim)}
+
+/* ticker */
+.ticker{position:relative;z-index:1;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0}
+.ticker div{display:inline-block;font:700 13px var(--disp);letter-spacing:.4em;animation:tick 40s linear infinite}
+.ticker span{color:var(--dim);margin:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
 
 /* sections */
-section{position:relative;padding:110px 0}
-h2{font:400 clamp(34px,4.4vw,60px)/1.02 var(--display);margin:0 0 12px}
-.sub{color:var(--dim);font-size:19px;margin:0 0 50px}
-.center{text-align:center}
+section{position:relative;z-index:1;padding:150px 0}
+.head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:70px;align-items:end}
+h2{font:700 clamp(26px,3.6vw,52px)/1.05 var(--disp);letter-spacing:-.01em;text-transform:uppercase;margin:0}
 
-/* steps over the lake photo */
-.steps-sec{background:linear-gradient(180deg,var(--night) 0%,rgba(11,7,22,.2) 22%,rgba(11,7,22,.25) 78%,var(--night) 100%),url(./media/island.jpg) center 40%/cover fixed}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.step{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:34px 30px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);transition:transform .35s var(--bounce),border-color .3s}
-.step:hover{transform:translateY(-6px);border-color:rgba(155,226,60,.5)}
-.step b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--slop);color:#122300;font:400 24px var(--display);margin-bottom:22px;box-shadow:0 0 30px rgba(155,226,60,.45)}
-.step h3{font:400 26px/1.1 var(--display);margin:0 0 10px}
-.step p{margin:0;color:#d8d0e8;font-size:17px}
+/* signs */
+.signs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.signs li{display:grid;grid-template-columns:220px 1fr auto;gap:40px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .35s,background .35s}
+.signs li:hover{background:rgba(255,255,255,.025);padding-left:14px}
+.signs .n{font-size:12px;letter-spacing:.2em;color:var(--dim)}
+.signs .t{font-size:clamp(17px,1.7vw,24px);font-weight:300;color:var(--w)}
+.signs .c{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.verdict{margin-top:60px;display:grid;grid-template-columns:220px 1fr;gap:40px}
+.verdict p{font:700 clamp(18px,2vw,28px)/1.35 var(--disp);text-transform:uppercase;margin:0;max-width:26em}
 
-/* work: photo cards */
-.work{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{position:relative;border-radius:26px;overflow:hidden;background:var(--night2);border:1px solid var(--line);transition:transform .4s var(--bounce),border-color .3s,box-shadow .3s;display:flex;flex-direction:column;text-decoration:none}
-.card:hover{transform:translateY(-8px);border-color:rgba(180,140,255,.5);box-shadow:0 30px 60px -20px rgba(120,60,220,.45)}
-.card .ph{aspect-ratio:16/10;overflow:hidden}
-.card .ph video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
-.card:hover .ph video{transform:scale(1.06)}
-.card .tx{padding:20px 22px 22px}
-.card h3{font:400 21px/1.15 var(--display);margin:0 0 6px}
-.card p{margin:0;color:var(--dim);font-size:16px}
-.card .go{display:inline-block;margin-top:10px;font-weight:800;color:var(--slop)}
+/* machine */
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
+.cell{padding:34px 24px 30px;border-right:1px solid var(--line);min-height:250px;display:flex;flex-direction:column;transition:background .3s,color .3s}
+.cell:last-child{border-right:0}
+.cell:hover{background:var(--w);color:var(--k)}
+.cell:hover .lbl,.cell:hover p{color:#444}
+.cell svg{width:34px;height:34px;margin:26px 0 auto}
+.cell h3{font:700 15px/1.25 var(--disp);letter-spacing:.06em;text-transform:uppercase;margin:24px 0 10px}
+.cell p{margin:0;font-size:13px;color:var(--dim);line-height:1.6}
 
-/* studio reel */
-.reel{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:center}
-.vid{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(120,60,220,.55);aspect-ratio:16/9;background:#000}
-.vid video{width:100%;height:100%;object-fit:cover;display:block}
-.vid button{position:absolute;right:14px;bottom:14px;font:800 13px var(--body);padding:9px 14px;border-radius:999px;border:0;background:rgba(11,7,22,.7);color:var(--bone);cursor:pointer;backdrop-filter:blur(8px)}
+/* ritual */
+.ritual{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:40px 34px 0 0}
+.step .rn{font:400 clamp(56px,6vw,96px)/1 var(--disp);color:transparent;-webkit-text-stroke:1px #555;margin-bottom:26px}
+.step h3{font:700 18px var(--disp);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.step p{margin:0;color:var(--dim);max-width:22em}
 
-/* ideas */
-.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px;margin:0 auto}
-.chip{font:700 17px var(--body);padding:13px 22px;border-radius:999px;background:rgba(180,140,255,.08);border:1px solid var(--line);transition:transform .25s var(--bounce),background .2s,color .2s}
-.chip:hover{transform:translateY(-3px) rotate(-2deg);background:var(--slop);color:#122300}
+/* statement */
+.statement{padding:170px 0;text-align:center}
+.statement p{font:700 clamp(26px,4.4vw,64px)/1.12 var(--disp);text-transform:uppercase;letter-spacing:-.015em;margin:0 auto;max-width:15em}
+.statement .lbl{display:block;margin-top:40px}
 
 /* final */
-.final{text-align:center;padding:150px 0 160px;overflow:hidden}
-.final .bg{position:absolute;inset:0;background:url(./media/snow.jpg) center 60%/cover;opacity:.6;mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent)}
-.final .wrap{position:relative}
-.final img.m{width:150px;margin:0 auto 22px;animation:hover 4s ease-in-out infinite}
-.final h2{font-size:clamp(40px,5.6vw,80px)}
-.final p{color:#d8d0e8;margin:6px 0 34px;font-size:19px}
-.final .mail{display:block;margin-top:22px;color:var(--dim);font-size:15px}
-footer{border-top:1px solid var(--line);padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between;color:var(--dim);font-size:14px;max-width:1160px;margin:0 auto}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
-footer a{text-decoration:none}footer a:hover{color:var(--slop)}
+.final{padding:120px 0 150px;text-align:center}
+.final .box{padding:90px 30px;border:1px solid var(--line)}
+.final h2{font-size:clamp(44px,8vw,120px);margin-bottom:24px}
+.final p{color:var(--dim);margin:0 0 44px}
+.final .mail{display:block;margin-top:26px;font-size:13px;color:var(--dim);text-decoration:none}
+.final .mail:hover{color:var(--w)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;padding:28px 28px 40px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--w)}
 
-.rise{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .9s var(--bounce)}
-.rise.in{opacity:1;transform:none}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
 
 @media (max-width:900px){
-  .hero-in{grid-template-columns:1fr;text-align:center;padding-top:90px;gap:0}
-  .hero::after{background:linear-gradient(180deg,rgba(11,7,22,.2) 0%,rgba(11,7,22,.65) 55%,var(--night) 100%)}
-  .blob{order:-1;width:min(250px,62vw)}
-  .hero p{margin-left:auto;margin-right:auto}
-  .ctas,.tag{justify-content:center}
-  .steps,.work,.reel{grid-template-columns:1fr}
-  .steps-sec{background-attachment:scroll}
-  section{padding:80px 0}
-  .logo small{display:none}
-  .scroll{display:none}
+  header nav{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .sigil{width:min(300px,70vw);order:-1;margin-bottom:10px}
+  .head,.verdict{grid-template-columns:1fr;gap:14px}
+  .signs li{grid-template-columns:1fr;gap:6px;padding:24px 0}
+  .signs .c{display:none}
+  .grid5{grid-template-columns:1fr 1fr}
+  .cell{border-bottom:1px solid var(--line);min-height:0}
+  .cell:nth-child(2n){border-right:0}
+  .ritual{grid-template-columns:1fr}
+  section{padding:100px 0}
+  .statement{padding:110px 0}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<nav class="top" id="nav">
-  <a class="logo" href="#top"><img src="./slopsoftware/icon.png" alt=""><span>SLOP</span><small>SOFTWARE</small></a>
-  <a class="btn goo sm" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call</a>
-</nav>
+<header><div class="wrap"><a class="brand" href="#top">SLOPSOFTWARE</a><nav><a href="#signs">Signs</a><a href="#machine">Machine</a><a href="#ritual">Process</a><a href="#call">Contact</a></nav></div></header>
 
 <main id="top">
-<header class="hero">
-  <img class="sky" src="./media/epic.jpg" alt="A vast canyon city at dusk under a floating island" fetchpriority="high">
-  <canvas id="epic" class="sky" data-img="./media/epic.jpg" data-depth="./media/epic-depth.jpg" aria-hidden="true"></canvas>
-  <div class="hero-in">
+<section class="hero">
+  <div class="wrap">
     <div>
-      <p class="tag rise">TYLER · FOUNDER</p>
-      <h1 class="rise">Got an idea?<br><em>I'll build it.</em></h1>
-      <p class="rise">AI assistants, automations, apps and games. Free call, fixed price, then I build it.</p>
-      <div class="ctas rise"><a class="btn goo" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call</a><a class="btn glass" href="#work">See my work</a></div>
+      <div class="meta"><span class="lbl">SlopSoftware</span><span class="lbl">Est. 2026</span><span class="lbl">Michigan, USA</span></div>
+      <h1 data-scramble>You are doing work <span class="chrome">a machine</span> should do.</h1>
+      <p class="lead">I build the machine. AI assistants, automations and tools, built for your business, owned by you.</p>
+      <div class="ctas"><a class="btn" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call <i>→</i></a><a class="btn ghost" href="#signs">Read the signs</a></div>
     </div>
-    <div class="blob rise" id="blob" role="img" aria-label="Sloppy, the SlopSoftware slime">
-      <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" style="width:100%;height:auto" viewBox="0 0 1000 1000"><defs><radialGradient id="mb" cx=".38" cy=".26" r=".9"><stop offset="0" stop-color="#d4ff7a"/><stop offset=".45" stop-color="#9be23c"/><stop offset="1" stop-color="#4f9a14"/></radialGradient>
-<radialGradient id="mh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-<linearGradient id="mr" x1="0" y1="0" x2="1" y2="0"><stop offset=".74" stop-color="#eaffb0" stop-opacity="0"/><stop offset="1" stop-color="#eaffb0" stop-opacity=".2"/></linearGradient>
-<radialGradient id="mc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1f4a06" stop-opacity=".45"/><stop offset="1" stop-color="#1f4a06" stop-opacity="0"/></radialGradient>
-<linearGradient id="mg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#ffcf4a"/><stop offset="1" stop-color="#d48a22"/></linearGradient></defs><g id="halo"><ellipse cx="500" cy="96" rx="170" ry="38" fill="none" stroke="#0b0d09" stroke-width="50" transform="rotate(-7 500 96)"/><ellipse cx="500" cy="96" rx="170" ry="38" fill="none" stroke="url(#mg)" stroke-width="26" transform="rotate(-7 500 96)"/></g><g id="body"><g><path d="M500,168 C664,168 762,292 772,452 C779,566 792,640 846,698 C902,758 906,824 834,848 C762,872 642,874 500,874 C358,874 238,872 166,848 C94,824 98,758 154,698 C208,640 221,566 228,452 C238,292 336,168 500,168 Z" fill="#0b0d09" stroke="#0b0d09" stroke-width="44" stroke-linejoin="round"/><path d="M122,872 a26,20.8 0 1 0 52,0 a26,20.8 0 1 0 -52,0 Z" fill="#0b0d09" stroke="#0b0d09" stroke-width="44" stroke-linejoin="round"/><path d="M852,866 a20,16.0 0 1 0 40,0 a20,16.0 0 1 0 -40,0 Z" fill="#0b0d09" stroke="#0b0d09" stroke-width="44" stroke-linejoin="round"/><path d="M919,840 a11,8.8 0 1 0 22,0 a11,8.8 0 1 0 -22,0 Z" fill="#0b0d09" stroke="#0b0d09" stroke-width="44" stroke-linejoin="round"/><path d="M500,168 C664,168 762,292 772,452 C779,566 792,640 846,698 C902,758 906,824 834,848 C762,872 642,874 500,874 C358,874 238,872 166,848 C94,824 98,758 154,698 C208,640 221,566 228,452 C238,292 336,168 500,168 Z" fill="url(#mb)"/><path d="M122,872 a26,20.8 0 1 0 52,0 a26,20.8 0 1 0 -52,0 Z" fill="url(#mb)"/><path d="M852,866 a20,16.0 0 1 0 40,0 a20,16.0 0 1 0 -40,0 Z" fill="url(#mb)"/><path d="M919,840 a11,8.8 0 1 0 22,0 a11,8.8 0 1 0 -22,0 Z" fill="url(#mb)"/><path d="M500,168 C664,168 762,292 772,452 C779,566 792,640 846,698 C902,758 906,824 834,848 C762,872 642,874 500,874 C358,874 238,872 166,848 C94,824 98,758 154,698 C208,640 221,566 228,452 C238,292 336,168 500,168 Z" fill="url(#mr)"/><ellipse cx="500" cy="846" rx="330" ry="34" fill="url(#mc)"/><ellipse cx="330" cy="290" rx="80" ry="38" fill="url(#mh)" transform="rotate(-34 330 290)"/><circle cx="270" cy="372" r="14" fill="#fff" opacity=".8"/><g id="eyes"><ellipse cx="402" cy="476" rx="72" ry="88" fill="#fff" stroke="#0b0d09" stroke-width="14"/><ellipse cx="612" cy="476" rx="72" ry="88" fill="#fff" stroke="#0b0d09" stroke-width="14"/><g id="pupils"><circle cx="426" cy="458" r="39" fill="#0b0d09"/><circle cx="636" cy="458" r="39" fill="#0b0d09"/><circle cx="440" cy="442" r="12" fill="#fff"/><circle cx="650" cy="442" r="12" fill="#fff"/></g></g><path d="M356,620 C424,706 562,716 668,606" fill="none" stroke="#0b0d09" stroke-width="30" stroke-linecap="round"/><path d="M636,636 C650,668 640,696 618,702 C600,706 590,692 594,672" fill="#ff7a8a" stroke="#0b0d09" stroke-width="12" stroke-linejoin="round"/></g></g></svg>
-
-      <div class="bubble" id="bubble">hi 👋</div>
-    </div>
-  </div>
-  <a class="scroll" href="#how" aria-label="Scroll down"></a>
-</header>
-
-<section class="steps-sec" id="how">
-  <div class="wrap">
-    <h2 class="rise">How it works</h2>
-    <p class="sub rise">Three steps. No surprises.</p>
-    <div class="steps">
-      <div class="step rise"><b>1</b><h3>Free call</h3><p>30 minutes. Tell me the idea or the problem.</p></div>
-      <div class="step rise"><b>2</b><h3>Fixed price</h3><p>One number, in writing. No hourly meter.</p></div>
-      <div class="step rise"><b>3</b><h3>I build it</h3><p>It works, and you own all of it.</p></div>
+    <div class="sigil" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none" stroke="#ededed">
+        <g class="ring spin1" opacity=".55"><circle cx="200" cy="200" r="196" stroke-width=".6"/><circle cx="200" cy="200" r="182" stroke-width=".6" stroke-dasharray="2 7"/>
+          <g stroke-width=".8"><path d="M200 0v18M200 382v18M0 200h18M382 200h18"/></g>
+          <text x="200" y="14" fill="#7a7a7a" stroke="none" font-family="IBM Plex Mono" font-size="7" letter-spacing="3" text-anchor="middle">N 42.7°</text></g>
+        <g class="ring spin2" opacity=".8"><ellipse cx="200" cy="200" rx="168" ry="64" stroke-width=".8"/><ellipse cx="200" cy="200" rx="64" ry="168" stroke-width=".8"/>
+          <circle cx="368" cy="200" r="3" fill="#ededed"/><circle cx="200" cy="32" r="2" fill="#ededed"/></g>
+        <g class="ring spin3" opacity=".4"><path d="M200 40 L338.6 280 L61.4 280 Z" stroke-width=".6"/><path d="M200 360 L61.4 120 L338.6 120 Z" stroke-width=".6"/></g>
+      </svg>
+      <div class="orb"></div>
+      <span class="coords" style="left:0;bottom:0">SIG.001</span><span class="coords" style="right:0;top:0">◇ ACTIVE</span>
     </div>
   </div>
 </section>
 
-<section id="work">
+<div class="ticker" aria-hidden="true"><div>AUTOMATE<span>✦</span>ASSIST<span>✦</span>ANSWER<span>✦</span>QUOTE<span>✦</span>REMEMBER<span>✦</span>FOLLOW UP<span>✦</span>BUILD<span>✦</span>AUTOMATE<span>✦</span>ASSIST<span>✦</span>ANSWER<span>✦</span>QUOTE<span>✦</span>REMEMBER<span>✦</span>FOLLOW UP<span>✦</span>BUILD<span>✦</span></div></div>
+
+<section id="signs">
   <div class="wrap">
-    <h2 class="rise">Stuff I've built</h2>
-    <p class="sub rise">Real projects, all running.</p>
-    <div class="work">
-      <article class="card rise"><div class="ph"><video src="./media/jarvis.mp4" poster="./media/jarvis.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>JARVIS</h3><p>I talk to my PC. It answers out loud and runs my notes.</p></div></article>
-      <article class="card rise"><div class="ph"><video src="./media/quote.mp4" poster="./media/quote.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>AI quoting tool</h3><p>Turns a machine shop's drawings into priced quotes.</p></div></article>
-      <article class="card rise"><div class="ph"><video src="./media/cards.mp4" poster="./media/cards.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>Card-shop software</h3><p>Scan, price and buy cards over the counter.</p></div></article>
-      <article class="card rise"><div class="ph"><video src="./media/agent.mp4" poster="./media/agent.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>24/7 AI assistant</h3><p>Runs my reminders and check-ins over Discord.</p></div></article>
-      <a class="card rise" href="./slopsoftware/"><div class="ph"><video src="./media/games.mp4" poster="./media/games.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>Multiplayer games</h3><p>Online games for my friends, built from scratch.</p><span class="go">See the games →</span></div></a>
-      <a class="card rise" href="./skyward/" target="_blank" rel="noopener"><div class="ph"><video src="./media/flight.mp4" poster="./media/flight.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>Skyward</h3><p>A live flight tracker you can try right now.</p><span class="go">Try it →</span></div></a>
+    <div class="head rv"><span class="lbl">01 / The signs</span><h2 data-scramble>You already know.</h2></div>
+    <ul class="signs">
+      <li class="rv"><span class="n">SIGN.01</span><span class="t">You answer the same questions every single day.</span><span class="c">Hours / week</span></li>
+      <li class="rv"><span class="n">SIGN.02</span><span class="t">New leads wait hours for a reply. Some never get one.</span><span class="c">Lost revenue</span></li>
+      <li class="rv"><span class="n">SIGN.03</span><span class="t">Someone copies information from one app into another.</span><span class="c">Busywork</span></li>
+      <li class="rv"><span class="n">SIGN.04</span><span class="t">Quotes, reports and follow-ups take days, not minutes.</span><span class="c">Slow</span></li>
+      <li class="rv"><span class="n">SIGN.05</span><span class="t">You've said "we should automate that" more than once.</span><span class="c">Still waiting</span></li>
+    </ul>
+    <div class="verdict rv"><span class="lbl">Verdict</span><p>If one of these is true, you're already paying for it. In time, money, or customers.</p></div>
+  </div>
+</section>
+
+<section id="machine">
+  <div class="wrap">
+    <div class="head rv"><span class="lbl">02 / The machine</span><h2 data-scramble>What I build.</h2></div>
+    <div class="grid5 rv">
+      <div class="cell"><span class="lbl">M.01</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="4"/><path d="M20 2v8M20 30v8M2 20h8M30 20h8"/></svg><h3>AI assistants</h3><p>Answers customers, takes messages and books appointments, day or night.</p></div>
+      <div class="cell"><span class="lbl">M.02</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 12h20l-6-6M34 28H14l6 6"/><circle cx="32" cy="12" r="3"/><circle cx="8" cy="28" r="3"/></svg><h3>Automations</h3><p>Your apps talk to each other. Nobody copies and pastes again.</p></div>
+      <div class="cell"><span class="lbl">M.03</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="6" width="28" height="28"/><path d="M6 15h28M15 15v19"/></svg><h3>Internal tools</h3><p>Quoting, dashboards and trackers built for exactly how you work.</p></div>
+      <div class="cell"><span class="lbl">M.04</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="11" y="4" width="18" height="32" rx="3"/><path d="M17 31h6"/></svg><h3>Apps &amp; sites</h3><p>Fast, clean and yours. Built and launched, not just designed.</p></div>
+      <div class="cell"><span class="lbl">M.05</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 4l14 8v16l-14 8-14-8V12z"/><path d="M20 4v32M6 12l28 16M34 12L6 28"/></svg><h3>Anything else</h3><p>Got a strange idea? Those are my favorite.</p></div>
     </div>
   </div>
 </section>
 
-<section id="studio">
-  <div class="wrap reel">
-    <div>
-      <h2 class="rise">Every game starts with a splat.</h2>
-      <p class="sub rise" style="margin-bottom:28px">SlopSoftware is my game studio. Same builder, same polish, pointed at your project.</p>
-      <a class="btn glass rise" href="./slopsoftware/">Follow the studio</a>
-    </div>
-    <div class="vid rise"><video id="reel" src="./media/sting.mp4" poster="./media/sting.jpg" muted loop playsinline preload="metadata"></video><button id="snd" type="button">🔊 Sound on</button></div>
-  </div>
+<section class="statement">
+  <div class="wrap rv"><p data-scramble>Most businesses won't do this for years. <span class="chrome">That is the advantage.</span></p><span class="lbl">— Tyler, founder</span></div>
 </section>
 
-<section class="center" id="ideas">
+<section id="ritual">
   <div class="wrap">
-    <h2 class="rise">Not sure what you need?</h2>
-    <p class="sub rise">Here's what people usually ask for.</p>
-    <div class="chips rise">
-      <span class="chip">AI receptionist</span><span class="chip">Missed-call text-back</span><span class="chip">Lead follow-up</span>
-      <span class="chip">Chatbot for your docs</span><span class="chip">Quote &amp; invoice tools</span><span class="chip">Dashboards</span>
-      <span class="chip">Discord bots</span><span class="chip">Websites</span><span class="chip">Games</span><span class="chip">Your weird idea</span>
+    <div class="head rv"><span class="lbl">03 / The process</span><h2 data-scramble>Three steps.</h2></div>
+    <div class="ritual">
+      <div class="step rv"><div class="rn">01</div><h3>A call</h3><p>Thirty minutes, free. You tell me what eats your week.</p></div>
+      <div class="step rv"><div class="rn">02</div><h3>A price</h3><p>One fixed number, in writing. No hourly meter.</p></div>
+      <div class="step rv"><div class="rn">03</div><h3>The build</h3><p>I build it, set it up, and hand it over. It's yours.</p></div>
     </div>
   </div>
 </section>
 
-<section class="final" id="contact">
-  <div class="bg" aria-hidden="true"></div>
+<section class="final" id="call">
   <div class="wrap">
-    <img class="m rise" src="./slopsoftware/mark.png" alt="">
-    <h2 class="rise">Let's build your thing.</h2>
-    <p class="rise">The call is free. Worst case, you leave with a plan.</p>
-    <a class="btn goo rise" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call</a>
-    <a class="mail rise" href="mailto:tyler.jaron10@gmail.com">or email tyler.jaron10@gmail.com</a>
+    <div class="box frame rv">
+      <span class="lbl">04 / Contact</span>
+      <h2 data-scramble>Speak.</h2>
+      <p>The call is free. Worst case, you leave with a plan.</p>
+      <a class="btn" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call <i>→</i></a>
+      <a class="mail" href="mailto:tyler.jaron10@gmail.com">tyler.jaron10@gmail.com</a>
+    </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <span>© SlopSoftware · Tyler · Michigan</span>
-  <nav><a href="https://www.youtube.com/@slopsoftware">YouTube</a><a href="https://www.tiktok.com/@slopsoftware">TikTok</a><a href="https://instagram.com/slopsoftware">Instagram</a><a href="https://x.com/slopsoftware">X</a><a href="./slopsoftware/">Games</a></nav>
-</footer>
+<footer><div class="wrap"><span>© 2026 SlopSoftware</span><nav><a href="https://x.com/slopsoftware">X</a><a href="https://www.youtube.com/@slopsoftware">YouTube</a><a href="https://www.tiktok.com/@slopsoftware">TikTok</a><a href="https://instagram.com/slopsoftware">Instagram</a><a href="./slopsoftware/">Games</a></nav></div></footer>
 
 <script>
 (() => {
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nav = document.getElementById('nav');
-addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 30), {passive: true});
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
-document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
-
-// card clips play while on screen
-const cio = new IntersectionObserver(es => es.forEach(e => { const vd = e.target; if (e.isIntersecting) { vd.preload = 'auto'; vd.play().catch(() => {}); } else vd.pause(); }), {threshold: .35});
-document.querySelectorAll('.card video').forEach(vd => cio.observe(vd));
-// the studio reel plays when it's on screen
-const v = document.getElementById('reel'), snd = document.getElementById('snd');
-new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), {threshold: .4}).observe(v);
-snd.onclick = () => { v.muted = !v.muted; snd.textContent = v.muted ? '🔊 Sound on' : '🔇 Sound off'; if (!v.muted) { v.currentTime = 0; v.play(); } };
-
-// Sloppy: eyes follow you, blinks, squishes when poked
-const blob = document.getElementById('blob'), body = document.getElementById('body'), pupils = document.getElementById('pupils'),
-      eyes = document.getElementById('eyes'), bubble = document.getElementById('bubble');
-let px = 0, py = 0, tx = 0, ty = 0, squish = 0, t0 = performance.now(), nextBlink = 2.5;
-addEventListener('pointermove', e => { const r = blob.getBoundingClientRect(), dx = e.clientX - (r.left + r.width * .52), dy = e.clientY - (r.top + r.height * .47), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 400); tx = dx / d * 22 * k; ty = dy / d * 26 * k; }, {passive: true});
-const lines = ['hi 👋', 'got an idea?', 'i build stuff', 'boop', 'book a call!', 'praise the slop'];
-let li = 0;
-blob.addEventListener('click', () => { squish = 1; li = (li + 1) % lines.length; bubble.textContent = lines[li]; bubble.classList.add('on'); clearTimeout(blob._t); blob._t = setTimeout(() => bubble.classList.remove('on'), 1800); });
-setTimeout(() => { bubble.classList.add('on'); setTimeout(() => bubble.classList.remove('on'), 2200); }, 1400);
-(function tick(now){
-  const t = (now - t0) / 1000;
-  px += (tx - px) * .12; py += (ty - py) * .12; pupils.setAttribute('transform', `translate(${px.toFixed(2)} ${py.toFixed(2)})`);
-  squish *= .9; const w = RM ? 0 : Math.sin(t * 2.4) * .02, s = Math.sin(t * 22) * squish * .16;
-  body.style.transform = `scale(${1 + w + s}, ${1 - w - s * 1.2})`;
-  let b = 1; if (t > nextBlink) { const k = (t - nextBlink) / .16; b = k < 1 ? Math.abs(1 - 2 * k) : 1; if (k >= 1) nextBlink = t + 2.5 + Math.random() * 3; }
-  eyes.style.transform = `scaleY(${Math.max(.08, b)})`;
-  requestAnimationFrame(tick);
-})(t0);
-})();
-</script>
-<script>// Living hero: one still + its depth map -> parallax camera drift, rolling fog, flickering city lights.
-(() => {
-const cv = document.getElementById('epic'); if (!cv) return;
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const gl = cv.getContext('webgl', {antialias: false, premultipliedAlpha: false});
-if (!gl) return;
-const VS = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
-const FS = `precision highp float;varying vec2 v;
-uniform sampler2D I,Dp;uniform vec2 R,M;uniform float T,A,S;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.02+3.1;a*=.5;}return s;}
-void main(){
-  // cover-fit the image
-  vec2 uv=v; float ca=R.x/R.y;
-  if(ca>A){uv.y=(uv.y-.5)*A/ca+.5;}else{uv.x=(uv.x-.5)*ca/A+.5;}
-  uv.y=1.-uv.y;
-  // camera: slow drift + mouse + scroll dolly; nearer pixels move more
-  vec2 cam=M*vec2(.1,.06)+vec2(sin(T*.07),cos(T*.05))*vec2(.014,.008);
-  float dolly=.05+.035*sin(T*.06)+S*.12;
-  vec2 c=vec2(.5,.45); vec2 q=uv;
-  for(int i=0;i<4;i++){ float d=texture2D(Dp,q).r; q=c+(uv-c)/(1.+dolly*(.35+d))-cam*(d-.35); }
-  q=clamp(q,.001,.999);
-  vec3 col=texture2D(I,q).rgb; float dep=texture2D(Dp,q).r;
-  // city lights flicker (bright warm pixels)
-  float l=dot(col,vec3(.299,.587,.114));
-  float warm=smoothstep(.55,.95,l)*smoothstep(-.05,.15,col.r-col.b);
-  col*=1.+warm*.45*(sin(T*2.7+h(floor(q*900.))*40.)*.5+.5);
-  // rolling pink fog, thicker far away and low down
-  vec2 fp=q*vec2(3.,5.)+vec2(T*.018,0.);
-  float fog=fbm(fp+fbm(fp*1.7-T*.01));
-  float amt=smoothstep(.35,.9,fog)*(1.-dep)*(.55+.45*smoothstep(.2,.9,q.y));
-  col=mix(col,vec3(1.,.78,.9),amt*.32);
-  // drifting glints (dust in the light)
-  vec2 gp=q*vec2(160.,90.)+vec2(T*1.5,-T*.6); vec2 gi=floor(gp);
-  col+=vec3(1.,.85,.95)*step(.9965,h(gi))*smoothstep(.5,0.,length(fract(gp)-.5))*(1.-dep)*.8;
-  // grade
-  float r=length((v-.5)*vec2(ca,1.)); col*=1.-.32*smoothstep(.45,1.2,r);
-  col+=(h(v*R+fract(T)*91.)-.5)*.022;
-  gl_FragColor=vec4(col,1.);
-}`;
-function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
-const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); gl.useProgram(p);
-const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
-const loc = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-const U = n => gl.getUniformLocation(p, n);
-function tex(unit, img){ const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); }
-const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-let mx = 0, my = 0, sx = 0, sy = 0;
-addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
-function size(){ const d = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; gl.viewport(0, 0, cv.width, cv.height); }
-Promise.all([load(cv.dataset.img), load(cv.dataset.depth)]).then(([img, dep]) => {
-  tex(0, img); tex(1, dep); gl.uniform1i(U('I'), 0); gl.uniform1i(U('Dp'), 1); gl.uniform1f(U('A'), img.width / img.height);
-  size(); addEventListener('resize', size);
-  cv.classList.add('on');
-  const t0 = performance.now();
+const GLYPHS = '▓▒░/\\|◇◆✦#*+=<>01';
+// headings "decrypt" the first time they scroll into view
+function scramble(el){
+  const nodes = []; (function walk(n){ for (const c of n.childNodes) c.nodeType === 3 ? nodes.push([c, c.textContent]) : walk(c); })(el);
+  const t0 = performance.now(), dur = 900;
   (function f(now){
-    sx += (mx - sx) * .05; sy += (my - sy) * .05;
-    const scroll = Math.min(1, scrollY / innerHeight);
-    gl.uniform2f(U('R'), cv.width, cv.height); gl.uniform2f(U('M'), sx, sy);
-    gl.uniform1f(U('T'), RM ? 0 : (now - t0) / 1000); gl.uniform1f(U('S'), scroll);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (!RM) requestAnimationFrame(f);
+    const k = Math.min(1, (now - t0) / dur);
+    for (const [n, txt] of nodes) {
+      const keep = Math.floor(txt.length * k);
+      n.textContent = txt.slice(0, keep) + [...txt.slice(keep)].map(ch => ch === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('');
+    }
+    if (k < 1) requestAnimationFrame(f);
   })(t0);
-}).catch(() => {});
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; el.classList.add('in');
+  if (!RM) el.querySelectorAll('[data-scramble]').forEach(scramble);
+  if (!RM && el.hasAttribute('data-scramble')) scramble(el);
+  io.unobserve(el);
+}), {threshold: .2});
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 5) * 70 + 'ms'; io.observe(el); });
+if (!RM) scramble(document.querySelector('h1'));
 })();
 </script>
 </body>
