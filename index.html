@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://tnler.github.io/media/og.jpg">
 <meta name="theme-color" content="#0b0716">
 <link rel="icon" href="./slopsoftware/icon.png">
-<link rel="preload" as="image" href="./media/hero.jpg">
+<link rel="preload" as="image" href="./media/epic.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chango&family=Cinzel:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -43,10 +43,11 @@ nav.top.solid{background:rgba(11,7,22,.72);backdrop-filter:blur(14px);-webkit-ba
 
 /* hero: real sky photo + live stars */
 .hero{position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:center}
-.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#epic{opacity:0;transition:opacity 1.2s ease}#epic.on{opacity:1}
 @keyframes drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
 #stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,22,.78) 0%,rgba(11,7,22,.35) 50%,rgba(11,7,22,0) 75%),linear-gradient(180deg,rgba(11,7,22,0) 60%,var(--night) 100%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,22,.72) 0%,rgba(11,7,22,.3) 48%,rgba(11,7,22,0) 70%),linear-gradient(180deg,rgba(11,7,22,0) 60%,var(--night) 100%);pointer-events:none}
 .hero-in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:110px 24px 90px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
 .hero h1{font:400 clamp(46px,6.4vw,94px)/.98 var(--display);margin:0;text-shadow:0 6px 40px rgba(11,7,22,.6)}
 .hero h1 em{font-style:normal;color:var(--slop)}
@@ -54,7 +55,7 @@ nav.top.solid{background:rgba(11,7,22,.72);backdrop-filter:blur(14px);-webkit-ba
 .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .tag{font:800 12px var(--serif);letter-spacing:.3em;color:#cbbfe6;margin:0 0 22px;display:flex;align-items:center;gap:12px}
 .tag::before{content:"";width:28px;height:2px;background:var(--slop)}
-.blob{position:relative;justify-self:center;width:min(430px,78vw);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:hover 5s ease-in-out infinite}
+.blob{position:relative;justify-self:end;width:min(340px,70vw);margin-top:18vh;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:hover 5s ease-in-out infinite}
 @keyframes hover{50%{transform:translateY(-16px)}}
 .blob svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45)) drop-shadow(0 0 70px rgba(155,226,60,.25))}
 .bubble{position:absolute;right:-2%;top:4%;background:var(--bone);color:var(--night);font:800 15px var(--body);padding:10px 16px;border-radius:18px 18px 18px 4px;transform-origin:0 100%;transform:scale(0);transition:transform .35s var(--bounce);white-space:nowrap}
@@ -74,7 +75,7 @@ h2{font:400 clamp(34px,4.4vw,60px)/1.02 var(--display);margin:0 0 12px}
 .center{text-align:center}
 
 /* steps over the lake photo */
-.steps-sec{background:linear-gradient(180deg,var(--night) 0%,rgba(11,7,22,.2) 22%,rgba(11,7,22,.25) 78%,var(--night) 100%),url(./media/hero.jpg) center 20%/cover fixed}
+.steps-sec{background:linear-gradient(180deg,var(--night) 0%,rgba(11,7,22,.2) 22%,rgba(11,7,22,.25) 78%,var(--night) 100%),url(./media/island.jpg) center 40%/cover fixed}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .step{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:34px 30px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);transition:transform .35s var(--bounce),border-color .3s}
 .step:hover{transform:translateY(-6px);border-color:rgba(155,226,60,.5)}
@@ -107,7 +108,7 @@ h2{font:400 clamp(34px,4.4vw,60px)/1.02 var(--display);margin:0 0 12px}
 
 /* final */
 .final{text-align:center;padding:150px 0 160px;overflow:hidden}
-.final .bg{position:absolute;inset:0;background:url(./media/hero.jpg) center 70%/cover;opacity:.5;mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent)}
+.final .bg{position:absolute;inset:0;background:url(./media/snow.jpg) center 60%/cover;opacity:.6;mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent)}
 .final .wrap{position:relative}
 .final img.m{width:150px;margin:0 auto 22px;animation:hover 4s ease-in-out infinite}
 .final h2{font-size:clamp(40px,5.6vw,80px)}
@@ -143,8 +144,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--slop)}
 
 <main id="top">
 <header class="hero">
-  <video class="sky" src="./media/hero.mp4" poster="./media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-  <canvas id="stars" aria-hidden="true"></canvas>
+  <img class="sky" src="./media/epic.jpg" alt="A vast canyon city at dusk under a floating island" fetchpriority="high">
+  <canvas id="epic" class="sky" data-img="./media/epic.jpg" data-depth="./media/epic-depth.jpg" aria-hidden="true"></canvas>
   <div class="hero-in">
     <div>
       <p class="tag rise">TYLER · FOUNDER</p>
@@ -240,26 +241,6 @@ addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 30), {p
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
 document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
 
-// live stars over the photo: twinkles + the odd shooting star
-const cv = document.getElementById('stars'), cx = cv.getContext('2d');
-let W, H, stars = [], shoot = null;
-function size(){ const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = cv.offsetWidth * d; H = cv.height = cv.offsetHeight * d;
-  stars = Array.from({length: Math.round(W * H / 9000)}, () => ({x: Math.random() * W, y: Math.random() * H * .75, r: Math.random() * 1.3 * d + .3, p: Math.random() * 6.3, s: .6 + Math.random() * 2.2})); }
-size(); addEventListener('resize', size);
-function draw(t){
-  t /= 1000; cx.clearRect(0, 0, W, H);
-  for (const s of stars) { const a = .25 + .75 * Math.pow(.5 + .5 * Math.sin(t * s.s + s.p), 3);
-    cx.globalAlpha = a; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.3); cx.fill(); }
-  if (!shoot && Math.random() < .006) shoot = {x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .35, life: 0};
-  if (shoot) { shoot.life += .022; const L = shoot.life, x = shoot.x - L * W * .35, y = shoot.y + L * W * .14;
-    const g = cx.createLinearGradient(x, y, x + 160, y - 64); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(200,170,255,0)');
-    cx.globalAlpha = Math.sin(Math.PI * Math.min(1, L)); cx.strokeStyle = g; cx.lineWidth = 2.2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 160, y - 64); cx.stroke();
-    if (L >= 1) shoot = null; }
-  cx.globalAlpha = 1;
-  if (!RM) requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
-
 // card clips play while on screen
 const cio = new IntersectionObserver(es => es.forEach(e => { const vd = e.target; if (e.isIntersecting) { vd.preload = 'auto'; vd.play().catch(() => {}); } else vd.pause(); }), {threshold: .35});
 document.querySelectorAll('.card video').forEach(vd => cio.observe(vd));
@@ -286,6 +267,76 @@ setTimeout(() => { bubble.classList.add('on'); setTimeout(() => bubble.classList
   eyes.style.transform = `scaleY(${Math.max(.08, b)})`;
   requestAnimationFrame(tick);
 })(t0);
+})();
+</script>
+<script>// Living hero: one still + its depth map -> parallax camera drift, rolling fog, flickering city lights.
+(() => {
+const cv = document.getElementById('epic'); if (!cv) return;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gl = cv.getContext('webgl', {antialias: false, premultipliedAlpha: false});
+if (!gl) return;
+const VS = 'attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
+const FS = `precision highp float;varying vec2 v;
+uniform sampler2D I,Dp;uniform vec2 R,M;uniform float T,A,S;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.02+3.1;a*=.5;}return s;}
+void main(){
+  // cover-fit the image
+  vec2 uv=v; float ca=R.x/R.y;
+  if(ca>A){uv.y=(uv.y-.5)*A/ca+.5;}else{uv.x=(uv.x-.5)*ca/A+.5;}
+  uv.y=1.-uv.y;
+  // camera: slow drift + mouse + scroll dolly; nearer pixels move more
+  vec2 cam=M*vec2(.05,.03)+vec2(sin(T*.07),cos(T*.05))*vec2(.014,.008);
+  float dolly=.035+.02*sin(T*.045)+S*.09;
+  vec2 c=vec2(.5,.45); vec2 q=uv;
+  for(int i=0;i<4;i++){ float d=texture2D(Dp,q).r; q=c+(uv-c)/(1.+dolly*(.35+d))-cam*(d-.35); }
+  q=clamp(q,.001,.999);
+  vec3 col=texture2D(I,q).rgb; float dep=texture2D(Dp,q).r;
+  // city lights flicker (bright warm pixels)
+  float l=dot(col,vec3(.299,.587,.114));
+  float warm=smoothstep(.55,.95,l)*smoothstep(-.05,.15,col.r-col.b);
+  col*=1.+warm*.45*(sin(T*2.7+h(floor(q*900.))*40.)*.5+.5);
+  // rolling pink fog, thicker far away and low down
+  vec2 fp=q*vec2(3.,5.)+vec2(T*.018,0.);
+  float fog=fbm(fp+fbm(fp*1.7-T*.01));
+  float amt=smoothstep(.35,.9,fog)*(1.-dep)*(.55+.45*smoothstep(.2,.9,q.y));
+  col=mix(col,vec3(1.,.78,.9),amt*.32);
+  // drifting glints (dust in the light)
+  vec2 gp=q*vec2(160.,90.)+vec2(T*1.5,-T*.6); vec2 gi=floor(gp);
+  col+=vec3(1.,.85,.95)*step(.9965,h(gi))*smoothstep(.5,0.,length(fract(gp)-.5))*(1.-dep)*.8;
+  // grade
+  float r=length((v-.5)*vec2(ca,1.)); col*=1.-.32*smoothstep(.45,1.2,r);
+  col+=(h(v*R+fract(T)*91.)-.5)*.022;
+  gl_FragColor=vec4(col,1.);
+}`;
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; }
+const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); gl.useProgram(p);
+const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(p, n);
+function tex(unit, img){ const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); }
+const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+let mx = 0, my = 0, sx = 0, sy = 0;
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, {passive: true});
+function size(){ const d = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; gl.viewport(0, 0, cv.width, cv.height); }
+Promise.all([load(cv.dataset.img), load(cv.dataset.depth)]).then(([img, dep]) => {
+  tex(0, img); tex(1, dep); gl.uniform1i(U('I'), 0); gl.uniform1i(U('Dp'), 1); gl.uniform1f(U('A'), img.width / img.height);
+  size(); addEventListener('resize', size);
+  cv.classList.add('on');
+  const t0 = performance.now();
+  (function f(now){
+    sx += (mx - sx) * .05; sy += (my - sy) * .05;
+    const scroll = Math.min(1, scrollY / innerHeight);
+    gl.uniform2f(U('R'), cv.width, cv.height); gl.uniform2f(U('M'), sx, sy);
+    gl.uniform1f(U('T'), RM ? 0 : (now - t0) / 1000); gl.uniform1f(U('S'), scroll);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!RM) requestAnimationFrame(f);
+  })(t0);
+}).catch(() => {});
 })();
 </script>
 </body>
