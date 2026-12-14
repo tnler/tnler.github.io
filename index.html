@@ -287,8 +287,8 @@ void main(){
   if(ca>A){uv.y=(uv.y-.5)*A/ca+.5;}else{uv.x=(uv.x-.5)*ca/A+.5;}
   uv.y=1.-uv.y;
   // camera: slow drift + mouse + scroll dolly; nearer pixels move more
-  vec2 cam=M*vec2(.05,.03)+vec2(sin(T*.07),cos(T*.05))*vec2(.014,.008);
-  float dolly=.035+.02*sin(T*.045)+S*.09;
+  vec2 cam=M*vec2(.1,.06)+vec2(sin(T*.07),cos(T*.05))*vec2(.014,.008);
+  float dolly=.05+.035*sin(T*.06)+S*.12;
   vec2 c=vec2(.5,.45); vec2 q=uv;
   for(int i=0;i<4;i++){ float d=texture2D(Dp,q).r; q=c+(uv-c)/(1.+dolly*(.35+d))-cam*(d-.35); }
   q=clamp(q,.001,.999);
