@@ -3,666 +3,289 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tyler: AI that answers for Michigan small businesses</title>
-<meta name="description" content="I build AI automations for Michigan small businesses: instant lead replies, missed-call text-back, and review requests. Fixed prices. Book a free call.">
-<meta property="og:title" content="Your phone rings at 9:04 PM. Who answers?">
-<meta property="og:description" content="AI automations for Michigan small businesses, built at a fixed price by Tyler.">
-<meta name="theme-color" content="#0a1220">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23ffb347'/%3E%3Cpath d='M50 24v28l16 10' stroke='%230a1220' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>SlopSoftware · Got an idea? I'll build it.</title>
+<meta name="description" content="Tyler, founder of SlopSoftware. AI assistants, automations, apps and games. Free call, fixed price, then I build it.">
+<meta property="og:title" content="Got an idea? I'll build it.">
+<meta property="og:description" content="AI assistants, automations, apps and games. Free call, fixed price, then I build it.">
+<meta property="og:image" content="https://tnler.github.io/media/og.jpg">
+<meta name="theme-color" content="#0b0716">
+<link rel="icon" href="./slopsoftware/icon.png">
+<link rel="preload" as="image" href="./media/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Martian+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Cinzel:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --night:#0a1220; --night-2:#111c30; --frost:#dce6f2; --frost-dim:#8fa1bb;
-  --sodium:#ffb347; --ember:#ff5b3a; --glacier:#7fb8e6; --dawn:#f6c9a8;
-  --line:rgba(220,230,242,.12); --glass:rgba(12,20,36,.62);
-  --display:"Big Shoulders Display",Impact,sans-serif; --body:"Hanken Grotesk",system-ui,sans-serif; --mono:"Martian Mono",ui-monospace,monospace;
-  --ease:cubic-bezier(.22,1,.36,1);
-}
+:root{--night:#0b0716;--night2:#140d26;--violet:#b48cff;--slop:#9be23c;--deep:#4f9a14;--bone:#f1ecf8;--halo:#ffcf4a;--dim:#a99fc0;
+  --glass:rgba(32,20,60,.42);--line:rgba(220,200,255,.14);
+  --display:"Chango",Impact,sans-serif;--serif:"Cinzel",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--bounce:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--night);color:var(--frost)}
-body{font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:rgba(255,179,71,.35)}
-a{color:var(--sodium)}
-:focus-visible{outline:2px solid var(--sodium);outline-offset:4px;border-radius:6px}
-#sky{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block}
-.nosky body,.nosky{background:radial-gradient(1200px 700px at 70% 20%,#1a2a48,transparent 60%),var(--night)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--bone);font:18px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--halo);outline-offset:4px;border-radius:10px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+img{display:block;max-width:100%}
 
-/* letterbox */
-.bar{position:fixed;left:0;right:0;height:0;background:#03060c;z-index:40;pointer-events:none;transition:height .05s linear}
-.bar.lb-t{top:0}.bar.lb-b{bottom:0}
+/* nav */
+nav.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;transition:background .3s}
+nav.top.solid{background:rgba(11,7,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 18px var(--display)}
+.logo img{width:38px;height:38px;border-radius:50%}
+.logo span{color:var(--slop)}.logo small{font:800 11px var(--serif);letter-spacing:.32em}
 
-/* top bar */
-.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);pointer-events:none}
-.top>*{pointer-events:auto}
-.mark{font:700 14px var(--body);letter-spacing:.02em;color:var(--frost);text-decoration:none;display:flex;gap:10px;align-items:center}
-.mark i{width:9px;height:9px;border-radius:50%;background:var(--sodium);box-shadow:0 0 14px var(--sodium)}
-.mark span{color:var(--frost-dim);font-weight:500}
-.btn{display:inline-flex;align-items:center;gap:10px;font:700 15px var(--body);text-decoration:none;border-radius:999px;padding:14px 24px;transition:transform .2s var(--ease),box-shadow .2s,background .2s}
-.btn:active{transform:scale(.97)}
-.btn.amber{background:var(--sodium);color:#1c1000;box-shadow:0 10px 40px -8px rgba(255,179,71,.55)}
-.btn.amber:hover{box-shadow:0 12px 50px -6px rgba(255,179,71,.8);transform:translateY(-1px)}
-.btn.ghost{color:var(--frost);border:1px solid var(--line);background:rgba(10,18,32,.4);backdrop-filter:blur(8px)}
-.btn.ghost:hover{border-color:rgba(220,230,242,.35)}
-.btn.sm{padding:10px 18px;font-size:14px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 17px var(--body);text-decoration:none;border-radius:999px;padding:17px 30px;transition:transform .25s var(--bounce),box-shadow .25s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-3px) scale(1.03)}.btn:active{transform:scale(.96)}
+.btn.goo{background:var(--slop);color:#122300;box-shadow:0 6px 0 var(--deep),0 18px 50px -10px rgba(155,226,60,.6)}
+.btn.goo:hover{box-shadow:0 9px 0 var(--deep),0 24px 60px -8px rgba(155,226,60,.8)}
+.btn.glass{color:var(--bone);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.glass:hover{background:rgba(255,255,255,.14)}
+.btn.sm{padding:11px 20px;font-size:15px;box-shadow:0 4px 0 var(--deep)}
 
-/* ============ FILM ============ */
-#film{position:relative;z-index:2;height:900vh}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:4vw;padding:0 clamp(20px,6vw,96px)}
-.clock{position:absolute;left:clamp(20px,6vw,96px);top:calc(12vh + 10px);font:300 clamp(13px,1.1vw,15px)/1 var(--mono);letter-spacing:.14em;color:var(--frost-dim);display:flex;gap:18px;align-items:baseline;z-index:3}
-.clock b{font:600 clamp(26px,3vw,40px)/1 var(--mono);color:var(--frost);letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.clock .dot{width:7px;height:7px;border-radius:50%;background:var(--ember);align-self:center;animation:blink 1.2s steps(2) infinite}
-@keyframes blink{50%{opacity:.15}}
-.chapters{position:relative;height:100%}
-.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 85% at 18% 50%,rgba(6,11,22,var(--scrim,.35)),transparent 72%);pointer-events:none;z-index:0}
-.chapters,.device{z-index:1}
-.ch h1,.ch h2,.ch p{text-shadow:0 2px 30px rgba(4,8,16,.55)}
-.ch{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;will-change:opacity,transform,filter}
-.ch .eyebrow{font:400 12px/1.7 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--sodium);margin:0 0 22px}
-.ch h1,.ch h2{font:800 clamp(46px,6.6vw,112px)/.9 var(--display);letter-spacing:-.005em;text-transform:uppercase;margin:0;text-wrap:balance}
-.ch h1 em,.ch h2 em{font-style:normal;color:var(--sodium)}
-.ch h2 .cold{color:var(--glacier)}.ch h2 .hot{color:var(--ember)}
-.ch p{font-size:clamp(17px,1.35vw,21px);color:#c3cfdf;max-width:31em;margin:24px 0 0}
-.ch .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.scrollcue{position:absolute;left:50%;bottom:calc(9vh + 14px);transform:translateX(-50%);font:400 11px var(--mono);letter-spacing:.3em;color:var(--frost-dim);text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:3;transition:opacity .4s}
-.scrollcue::after{content:"";width:1px;height:44px;background:linear-gradient(var(--frost-dim),transparent);animation:drip 2s var(--ease) infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* hero: real sky photo + live stars */
+.hero{position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:center}
+.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,22,.78) 0%,rgba(11,7,22,.35) 50%,rgba(11,7,22,0) 75%),linear-gradient(180deg,rgba(11,7,22,0) 60%,var(--night) 100%);pointer-events:none}
+.hero-in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:110px 24px 90px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+.hero h1{font:400 clamp(46px,6.4vw,94px)/.98 var(--display);margin:0;text-shadow:0 6px 40px rgba(11,7,22,.6)}
+.hero h1 em{font-style:normal;color:var(--slop)}
+.hero p{font-size:clamp(18px,1.6vw,22px);color:#ddd6ec;max-width:28em;margin:24px 0 36px;text-shadow:0 2px 20px rgba(11,7,22,.8)}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.tag{font:800 12px var(--serif);letter-spacing:.3em;color:#cbbfe6;margin:0 0 22px;display:flex;align-items:center;gap:12px}
+.tag::before{content:"";width:28px;height:2px;background:var(--slop)}
+.blob{position:relative;justify-self:center;width:min(430px,78vw);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:hover 5s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-16px)}}
+.blob svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45)) drop-shadow(0 0 70px rgba(155,226,60,.25))}
+.bubble{position:absolute;right:-2%;top:4%;background:var(--bone);color:var(--night);font:800 15px var(--body);padding:10px 16px;border-radius:18px 18px 18px 4px;transform-origin:0 100%;transform:scale(0);transition:transform .35s var(--bounce);white-space:nowrap}
+.bubble.on{transform:scale(1)}
+#body{transform-origin:500px 870px;transform-box:view-box}
+#halo{transform-origin:500px 96px;transform-box:view-box;animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(3deg)}}
+#eyes{transform-origin:500px 476px;transform-box:view-box}
+.scroll{position:absolute;left:50%;bottom:26px;z-index:3;transform:translateX(-50%);width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--bone);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
 
-/* device */
-.device{justify-self:center;position:relative;width:min(330px,74vw);opacity:0;will-change:transform,opacity}
-.whose{font:400 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--frost-dim);text-align:center;margin-bottom:14px;height:14px}
-.phone{position:relative;aspect-ratio:9/18.6;border-radius:46px;padding:12px;background:linear-gradient(160deg,#2a3448,#0b111d 40%,#1b2435);box-shadow:0 50px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.12)}
-.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#060a12}
-.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000;z-index:5}
-.sb{position:absolute;top:16px;left:26px;right:26px;display:flex;justify-content:space-between;font:600 12px var(--body);color:#fff;z-index:4}
-.scr{position:absolute;inset:0;padding:58px 16px 18px;opacity:0;transition:opacity .5s var(--ease);display:flex;flex-direction:column}
-.scr.on{opacity:1}
-/* thermostat */
-.thermo{background:radial-gradient(120% 70% at 50% 30%,#1b2c4a,#060a12)}
-.dial{margin:34px auto 0;width:200px;height:200px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 220deg,var(--glacier) 0 var(--deg,90deg),rgba(255,255,255,.07) 0 280deg,transparent 0);position:relative}
-.dial::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#0a1322}
-.dial div{position:relative;z-index:2;text-align:center}
-.dial b{font:300 64px/1 var(--body);color:#fff;letter-spacing:-.03em}
-.dial small{display:block;font:500 11px var(--mono);letter-spacing:.18em;color:var(--glacier);margin-top:6px}
-.trow{display:flex;justify-content:space-between;margin:22px 8px 0;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);font-size:14px}
-.trow span{color:#8a9ab3}.trow b{color:var(--ember)}
-/* calls */
-.calls h4,.msgs h4{margin:4px 4px 14px;font:700 26px var(--body);color:#fff}
-.call{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:16px;background:rgba(255,255,255,.05);margin-bottom:9px;opacity:0;transform:translateY(8px);transition:all .45s var(--ease)}
-.call.on{opacity:1;transform:none}
-.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--body);color:#0a1220;flex:0 0 38px}
-.call .nm{flex:1;min-width:0}.call .nm b{display:block;font-size:14.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.call .nm span{font-size:12.5px;color:#8a9ab3}
-.call .st{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a9ab3}
-.call .st.vm{color:var(--ember)}.call .st.ring{color:var(--sodium)}
-/* messages */
-.msgs .who{display:flex;align-items:center;gap:10px;margin:0 4px 14px}
-.msgs .who b{font-size:15px;color:#fff}.msgs .who span{display:block;font-size:11.5px;color:#8a9ab3}
-.bub{max-width:84%;padding:10px 13px;border-radius:20px;font-size:13.5px;line-height:1.38;margin-bottom:8px;opacity:0;transform:translateY(10px) scale(.97);transform-origin:bottom left;transition:all .45s var(--ease)}
-.bub.on{opacity:1;transform:none}
-.bub.in{background:#1f2a3d;color:#e7edf6;border-bottom-left-radius:6px}
-.bub.out{background:var(--sodium);color:#1c1000;margin-left:auto;border-bottom-right-radius:6px;transform-origin:bottom right}
-.bub.out.blue{background:#2f7cf6;color:#fff}
-.typing{display:inline-flex;gap:4px;padding:12px 14px}.typing i{width:6px;height:6px;border-radius:50%;background:#8a9ab3;animation:ty 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes ty{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-.stamp{text-align:center;font:500 10px var(--mono);letter-spacing:.14em;color:#61718a;margin:2px 0 10px;text-transform:uppercase}
-.stars{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}
-.stars svg{width:30px;height:30px;fill:rgba(255,255,255,.12);transition:fill .3s,transform .3s var(--ease)}
-.stars svg.on{fill:var(--sodium);transform:scale(1.12)}
-/* lock screen */
-.lock{background:radial-gradient(130% 80% at 50% 0%,#f6c9a8 0%,#c98a7a 30%,#3b4f78 70%,#0e1830 100%)}
-.lock .tm{text-align:center;margin-top:30px;color:#fff;font:300 76px/1 var(--body);letter-spacing:-.03em;text-shadow:0 2px 20px rgba(0,0,0,.2)}
-.lock .dt{text-align:center;color:rgba(255,255,255,.85);font-weight:600;font-size:15px;margin-top:6px}
-.note{margin-top:auto;margin-bottom:6px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#10131a;opacity:0;transform:translateY(14px);transition:all .5s var(--ease)}
-.note.on{opacity:1;transform:none}
-.note small{display:flex;justify-content:space-between;font:700 10.5px var(--body);letter-spacing:.04em;text-transform:uppercase;opacity:.7}
-.note b{display:block;font-size:14px;margin-top:3px}.note span{font-size:13px}
+/* sections */
+section{position:relative;padding:110px 0}
+h2{font:400 clamp(34px,4.4vw,60px)/1.02 var(--display);margin:0 0 12px}
+.sub{color:var(--dim);font-size:19px;margin:0 0 50px}
+.center{text-align:center}
 
-/* ============ AFTER THE FILM ============ */
-.after{position:relative;z-index:2}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
-section.block{padding:clamp(90px,14vh,150px) 0}
-.kicker{font:400 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--sodium);margin:0 0 20px}
-.big{font:800 clamp(40px,5.2vw,84px)/.92 var(--display);text-transform:uppercase;margin:0;max-width:16ch;text-wrap:balance}
-.lede{font-size:clamp(17px,1.3vw,20px);color:#b9c6d8;max-width:36em;margin:22px 0 0}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+/* steps over the lake photo */
+.steps-sec{background:linear-gradient(180deg,var(--night) 0%,rgba(11,7,22,.2) 22%,rgba(11,7,22,.25) 78%,var(--night) 100%),url(./media/hero.jpg) center 20%/cover fixed}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--glass);border:1px solid var(--line);border-radius:28px;padding:34px 30px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);transition:transform .35s var(--bounce),border-color .3s}
+.step:hover{transform:translateY(-6px);border-color:rgba(155,226,60,.5)}
+.step b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--slop);color:#122300;font:400 24px var(--display);margin-bottom:22px;box-shadow:0 0 30px rgba(155,226,60,.45)}
+.step h3{font:400 26px/1.1 var(--display);margin:0 0 10px}
+.step p{margin:0;color:#d8d0e8;font-size:17px}
 
-/* services: a timeline the film already played */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
-.svc{position:relative;padding:28px 26px 30px;border-radius:24px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.svc time{display:inline-flex;gap:8px;align-items:center;font:400 11.5px var(--mono);letter-spacing:.12em;color:var(--frost-dim);text-transform:uppercase}
-.svc time::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sodium);box-shadow:0 0 10px var(--sodium)}
-.svc h3{font:800 34px/1 var(--display);text-transform:uppercase;margin:18px 0 12px;letter-spacing:.005em}
-.svc p{margin:0;color:#b9c6d8;font-size:16px}
-.svc .flow{margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:9px;font-size:14px;color:#9fb0c7}
-.svc .flow div{display:grid;grid-template-columns:62px 1fr;gap:10px}
-.svc .flow span{font:400 10px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--frost-dim)}
-.svc .flow .ai span{color:var(--sodium)}
+/* work: photo cards */
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;border-radius:26px;overflow:hidden;background:var(--night2);border:1px solid var(--line);transition:transform .4s var(--bounce),border-color .3s,box-shadow .3s;display:flex;flex-direction:column;text-decoration:none}
+.card:hover{transform:translateY(-8px);border-color:rgba(180,140,255,.5);box-shadow:0 30px 60px -20px rgba(120,60,220,.45)}
+.card .ph{aspect-ratio:16/10;overflow:hidden}
+.card .ph video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.card:hover .ph video{transform:scale(1.06)}
+.card .tx{padding:20px 22px 22px}
+.card h3{font:400 21px/1.15 var(--display);margin:0 0 6px}
+.card p{margin:0;color:var(--dim);font-size:16px}
+.card .go{display:inline-block;margin-top:10px;font-weight:800;color:var(--slop)}
 
-/* proof */
-.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin-top:56px;border-top:1px solid var(--line)}
-.pr{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
-.pr span{font:400 11px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--frost-dim)}
-.pr h3{font:700 22px/1.15 var(--body);margin:0 0 6px;letter-spacing:-.01em}
-.pr p{margin:0;color:#a9b8cc;font-size:15.5px}
+/* studio reel */
+.reel{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:center}
+.vid{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 90px -30px rgba(120,60,220,.55);aspect-ratio:16/9;background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid button{position:absolute;right:14px;bottom:14px;font:800 13px var(--body);padding:9px 14px;border-radius:999px;border:0;background:rgba(11,7,22,.7);color:var(--bone);cursor:pointer;backdrop-filter:blur(8px)}
 
-/* why */
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
-.why h3{font:800 30px/1 var(--display);text-transform:uppercase;margin:0 0 12px;color:var(--frost)}
-.why p{margin:0;color:#a9b8cc;font-size:16px}
+/* ideas */
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px;margin:0 auto}
+.chip{font:700 17px var(--body);padding:13px 22px;border-radius:999px;background:rgba(180,140,255,.08);border:1px solid var(--line);transition:transform .25s var(--bounce),background .2s,color .2s}
+.chip:hover{transform:translateY(-3px) rotate(-2deg);background:var(--slop);color:#122300}
 
-/* pricing */
-.prices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
-.price{padding:34px 32px;border-radius:26px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.price .nm{font:400 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--frost-dim)}
-.price .amt{font:800 clamp(64px,7vw,96px)/.9 var(--display);margin:14px 0 4px;color:var(--frost)}
-.price .amt small{font:500 16px var(--body);color:var(--frost-dim);margin-right:6px;vertical-align:middle}
-.price .amt sub{font:600 22px var(--display);color:var(--frost-dim);vertical-align:baseline}
-.price>p{color:#b9c6d8;margin:6px 0 20px}
-.price ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15.5px;color:#c9d4e3}
-.price li{padding-left:24px;position:relative}.price li::before{content:"";position:absolute;left:0;top:.62em;width:12px;height:1.5px;background:var(--sodium)}
-.pilot{margin-top:18px;padding:30px 32px;border-radius:26px;border:1px dashed rgba(255,179,71,.45);background:rgba(255,179,71,.06);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
-.pilot h3{font:800 34px/1 var(--display);text-transform:uppercase;margin:0 0 10px}
-.pilot p{margin:0;color:#c3cfdf;max-width:44em}
-.slots{display:inline-flex;align-items:center;gap:8px;font:400 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sodium);margin-bottom:14px}
-.slots::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sodium);animation:blink 1.6s steps(2) infinite}
-
-/* finale */
-.finale{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 0}
-.finale .clockline{font:300 clamp(64px,13vw,210px)/1 var(--mono);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px rgba(220,230,242,.5);margin:0}
-.finale h2{font:800 clamp(44px,6vw,100px)/.92 var(--display);text-transform:uppercase;margin:10px 0 0}
-.finale h2 em{font-style:normal;color:var(--sodium)}
-.finale p{color:#b9c6d8;max-width:34em;margin:22px auto 34px}
-.finale .alt{display:block;margin-top:20px;font-size:14.5px;color:var(--frost-dim)}
-footer{position:relative;z-index:2;border-top:1px solid var(--line);padding:34px 0 46px;font-size:14px;color:var(--frost-dim)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between}
+/* final */
+.final{text-align:center;padding:150px 0 160px;overflow:hidden}
+.final .bg{position:absolute;inset:0;background:url(./media/hero.jpg) center 70%/cover;opacity:.5;mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent)}
+.final .wrap{position:relative}
+.final img.m{width:150px;margin:0 auto 22px;animation:hover 4s ease-in-out infinite}
+.final h2{font-size:clamp(40px,5.6vw,80px)}
+.final p{color:#d8d0e8;margin:6px 0 34px;font-size:19px}
+.final .mail{display:block;margin-top:22px;color:var(--dim);font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px 24px 40px;display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between;color:var(--dim);font-size:14px;max-width:1160px;margin:0 auto}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
-footer a{color:var(--frost-dim);text-decoration:none}footer a:hover{color:var(--frost)}
+footer a{text-decoration:none}footer a:hover{color:var(--slop)}
+
+.rise{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .9s var(--bounce)}
+.rise.in{opacity:1;transform:none}
 
 @media (max-width:900px){
-  #film{height:820vh}
-  .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:0;padding:122px 22px 0}
-  .clock{top:78px;left:22px;gap:10px}
-  .clock b{font-size:21px;white-space:nowrap}
-  .clock #day{font-size:9.5px;letter-spacing:.12em;white-space:nowrap}
-  .chapters{height:auto;min-height:41vh}
-  .ch{top:0;transform:none}
-  .ch .eyebrow{margin-bottom:12px;font-size:10.5px}
-  .ch h1,.ch h2{font-size:clamp(36px,10vw,60px)}
-  .ch p{font-size:15.5px;margin-top:12px;line-height:1.5}
-  .ch .cta{margin-top:18px}.ch .cta .btn{padding:12px 18px;font-size:14px}
-  .device{width:330px;zoom:.56;align-self:start}
-  .stage::before{background:linear-gradient(180deg,rgba(6,11,22,calc(var(--scrim,.35) + .15)) 0 45%,transparent 70%)}
-  .scrollcue{display:none}
-  .svc-grid,.why,.prices{grid-template-columns:1fr}
-  .proof{grid-template-columns:1fr}
-  .pr{grid-template-columns:1fr;gap:6px}
-  .pilot{grid-template-columns:1fr}
-  .mark span{display:none}
+  .hero-in{grid-template-columns:1fr;text-align:center;padding-top:90px;gap:0}
+  .hero::after{background:linear-gradient(180deg,rgba(11,7,22,.2) 0%,rgba(11,7,22,.65) 55%,var(--night) 100%)}
+  .blob{order:-1;width:min(250px,62vw)}
+  .hero p{margin-left:auto;margin-right:auto}
+  .ctas,.tag{justify-content:center}
+  .steps,.work,.reel{grid-template-columns:1fr}
+  .steps-sec{background-attachment:scroll}
+  section{padding:80px 0}
+  .logo small{display:none}
+  .scroll{display:none}
 }
-@media (max-width:900px) and (max-height:760px){.device{zoom:.46}.chapters{min-height:44vh}}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
-  .reveal{opacity:1;transform:none}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<div class="bar lb-t" aria-hidden="true"></div><div class="bar lb-b" aria-hidden="true"></div>
+<nav class="top" id="nav">
+  <a class="logo" href="#top"><img src="./slopsoftware/icon.png" alt=""><span>SLOP</span><small>SOFTWARE</small></a>
+  <a class="btn goo sm" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call</a>
+</nav>
 
-<header class="top">
-  <a class="mark" href="#film"><i></i>Tyler <span>· AI for Michigan small businesses</span></a>
-  <a class="btn amber sm" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call</a>
+<main id="top">
+<header class="hero">
+  <video class="sky" src="./media/hero.mp4" poster="./media/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div>
+      <p class="tag rise">TYLER · FOUNDER</p>
+      <h1 class="rise">Got an idea?<br><em>I'll build it.</em></h1>
+      <p class="rise">AI assistants, automations, apps and games. Free call, fixed price, then I build it.</p>
+      <div class="ctas rise"><a class="btn goo" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call</a><a class="btn glass" href="#work">See my work</a></div>
+    </div>
+    <div class="blob rise" id="blob" role="img" aria-label="Sloppy, the SlopSoftware slime">
+      <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" style="width:100%;height:auto" viewBox="0 0 1000 1000"><defs><radialGradient id="mb" cx=".38" cy=".26" r=".9"><stop offset="0" stop-color="#d4ff7a"/><stop offset=".45" stop-color="#9be23c"/><stop offset="1" stop-color="#4f9a14"/></radialGradient>
+<radialGradient id="mh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="mr" x1="0" y1="0" x2="1" y2="0"><stop offset=".74" stop-color="#eaffb0" stop-opacity="0"/><stop offset="1" stop-color="#eaffb0" stop-opacity=".2"/></linearGradient>
+<radialGradient id="mc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1f4a06" stop-opacity=".45"/><stop offset="1" stop-color="#1f4a06" stop-opacity="0"/></radialGradient>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#ffcf4a"/><stop offset="1" stop-color="#d48a22"/></linearGradient></defs><g id="halo"><ellipse cx="500" cy="96" rx="170" ry="38" fill="none" stroke="#0b0d09" stroke-width="50" transform="rotate(-7 500 96)"/><ellipse cx="500" cy="96" rx="170" ry="38" fill="none" stroke="url(#mg)" stroke-width="26" transform="rotate(-7 500 96)"/></g><g id="body"><g><path d="M500,168 C664,168 762,292 772,452 C779,566 792,640 846,698 C902,758 906,824 834,848 C762,872 642,874 500,874 C358,874 238,872 166,848 C94,824 98,758 154,698 C208,640 221,566 228,452 C238,292 336,168 500,168 Z" fill="#0b0d09" stroke="#0b0d09" stroke-width="44" stroke-linejoin="round"/><path d="M122,872 a26,20.8 0 1 0 52,0 a26,20.8 0 1 0 -52,0 Z" fill="#0b0d09" stroke="#0b0d09" stroke-width="44" stroke-linejoin="round"/><path d="M852,866 a20,16.0 0 1 0 40,0 a20,16.0 0 1 0 -40,0 Z" fill="#0b0d09" stroke="#0b0d09" stroke-width="44" stroke-linejoin="round"/><path d="M919,840 a11,8.8 0 1 0 22,0 a11,8.8 0 1 0 -22,0 Z" fill="#0b0d09" stroke="#0b0d09" stroke-width="44" stroke-linejoin="round"/><path d="M500,168 C664,168 762,292 772,452 C779,566 792,640 846,698 C902,758 906,824 834,848 C762,872 642,874 500,874 C358,874 238,872 166,848 C94,824 98,758 154,698 C208,640 221,566 228,452 C238,292 336,168 500,168 Z" fill="url(#mb)"/><path d="M122,872 a26,20.8 0 1 0 52,0 a26,20.8 0 1 0 -52,0 Z" fill="url(#mb)"/><path d="M852,866 a20,16.0 0 1 0 40,0 a20,16.0 0 1 0 -40,0 Z" fill="url(#mb)"/><path d="M919,840 a11,8.8 0 1 0 22,0 a11,8.8 0 1 0 -22,0 Z" fill="url(#mb)"/><path d="M500,168 C664,168 762,292 772,452 C779,566 792,640 846,698 C902,758 906,824 834,848 C762,872 642,874 500,874 C358,874 238,872 166,848 C94,824 98,758 154,698 C208,640 221,566 228,452 C238,292 336,168 500,168 Z" fill="url(#mr)"/><ellipse cx="500" cy="846" rx="330" ry="34" fill="url(#mc)"/><ellipse cx="330" cy="290" rx="80" ry="38" fill="url(#mh)" transform="rotate(-34 330 290)"/><circle cx="270" cy="372" r="14" fill="#fff" opacity=".8"/><g id="eyes"><ellipse cx="402" cy="476" rx="72" ry="88" fill="#fff" stroke="#0b0d09" stroke-width="14"/><ellipse cx="612" cy="476" rx="72" ry="88" fill="#fff" stroke="#0b0d09" stroke-width="14"/><g id="pupils"><circle cx="426" cy="458" r="39" fill="#0b0d09"/><circle cx="636" cy="458" r="39" fill="#0b0d09"/><circle cx="440" cy="442" r="12" fill="#fff"/><circle cx="650" cy="442" r="12" fill="#fff"/></g></g><path d="M356,620 C424,706 562,716 668,606" fill="none" stroke="#0b0d09" stroke-width="30" stroke-linecap="round"/><path d="M636,636 C650,668 640,696 618,702 C600,706 590,692 594,672" fill="#ff7a8a" stroke="#0b0d09" stroke-width="12" stroke-linejoin="round"/></g></g></svg>
+
+      <div class="bubble" id="bubble">hi 👋</div>
+    </div>
+  </div>
+  <a class="scroll" href="#how" aria-label="Scroll down"></a>
 </header>
 
-<main>
-<!-- ======================= THE FILM: one night, told on a clock ======================= -->
-<section id="film" aria-label="One winter night, told on a clock">
-  <div class="stage">
-    <div class="clock" aria-hidden="true"><span class="dot"></span><b id="clk">9:04 PM</b><span id="day">TUESDAY · 11°F</span></div>
-
-    <div class="chapters">
-      <div class="ch" data-ch="0">
-        <p class="eyebrow">AI automations for Michigan small businesses</p>
-        <h1>Your phone rings at 9:04&nbsp;PM. <em>Who answers?</em></h1>
-        <p>I build the AI that answers your leads, texts back your missed calls, and asks for your reviews, so the business keeps working after you stop.</p>
-        <div class="cta"><a class="btn amber" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call</a><a class="btn ghost" href="#build">See what I build</a></div>
-      </div>
-      <div class="ch" data-ch="1">
-        <p class="eyebrow">A winter night like any other</p>
-        <h2>A furnace quits in Grand Rapids. <span class="cold">It's 11° outside.</span></h2>
-        <p>The house is losing a degree every few minutes. She grabs her phone and starts searching "furnace repair near me."</p>
-      </div>
-      <div class="ch" data-ch="2">
-        <p class="eyebrow">9:05 PM</p>
-        <h2>She calls three companies. <span class="hot">Nobody picks up.</span></h2>
-        <p>Two go straight to voicemail. The third is yours, and you're at your kid's game. Normally that's a lost job.</p>
-      </div>
-      <div class="ch" data-ch="3">
-        <p class="eyebrow">40 seconds later</p>
-        <h2>Yours texts her back. <em>Nobody else does.</em></h2>
-        <p>Your AI sees the missed call, texts her within a minute, asks what's wrong, and offers the first open slot on your calendar.</p>
-      </div>
-      <div class="ch" data-ch="4">
-        <p class="eyebrow">9:07 PM</p>
-        <h2>She's booked for 7:30&nbsp;AM. <em>She stops calling around.</em></h2>
-        <p>The job is on your calendar, her details are in your CRM, and she has a tip to stay warm tonight. You haven't touched your phone.</p>
-      </div>
-      <div class="ch" data-ch="5">
-        <p class="eyebrow">The next morning</p>
-        <h2>You wake up to a job you <em>never answered.</em></h2>
-        <p>Every missed call is someone holding a phone, ready to spend. The first one to reply usually gets the job. Now that's you, at any hour.</p>
-      </div>
-      <div class="ch" data-ch="6">
-        <p class="eyebrow">Two days later</p>
-        <h2>One polite text. <em>One more 5&#8209;star review.</em></h2>
-        <p>When the job's marked done, she gets a short, personal review request at the right moment. Reviews are how the next neighbor finds you.</p>
-        <div class="cta"><a class="btn amber" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Set this up for my business</a></div>
-      </div>
-    </div>
-
-    <div class="device" aria-hidden="true">
-      <div class="whose" id="whose">Her phone</div>
-      <div class="phone"><div class="screen">
-        <div class="notch"></div><div class="sb"><span id="sbt">9:04</span><span>●●● 5G</span></div>
-
-        <div class="scr thermo" data-s="thermo">
-          <div class="dial" id="dial"><div><b id="tmp">61°</b><small>INDOOR · FALLING</small></div></div>
-          <div class="trow"><span>Heat</span><b>No response</b></div>
-          <div class="trow"><span>Outside</span><span style="color:#cfe3f7">11°F · Snow</span></div>
-        </div>
-
-        <div class="scr calls" data-s="calls">
-          <h4>Recents</h4>
-          <div class="call" data-i="0"><div class="av" style="background:#9fb3cf">LH</div><div class="nm"><b>Lakeshore Heating</b><span>mobile · 9:05 PM</span></div><div class="st">calling…</div></div>
-          <div class="call" data-i="1"><div class="av" style="background:#c2b49a">NA</div><div class="nm"><b>North Air &amp; Furnace</b><span>mobile · 9:05 PM</span></div><div class="st">calling…</div></div>
-          <div class="call" data-i="2"><div class="av" style="background:var(--sodium)">YC</div><div class="nm"><b>Your Company</b><span>mobile · 9:05 PM</span></div><div class="st">calling…</div></div>
-        </div>
-
-        <div class="scr msgs" data-s="msgs">
-          <div class="who"><div class="av" style="background:var(--sodium)">YC</div><div><b>Your Company</b><span>Text message</span></div></div>
-          <div class="stamp">Today 9:05 PM</div>
-          <div class="bub in" data-i="0">Hi, this is Your Company. Sorry we missed your call! Is this about your heating?</div>
-          <div class="bub out blue" data-i="1">yes furnace just died, it's freezing in here</div>
-          <div class="bub in" data-i="2">Ugh, not tonight. We have a tech free at 7:30 AM tomorrow. Want it?</div>
-          <div class="bub out blue" data-i="3">YES please</div>
-          <div class="bub in" data-i="4">You're booked for 7:30 ✅ Close doors to unused rooms to hold the heat tonight.</div>
-        </div>
-
-        <div class="scr lock" data-s="lock">
-          <div class="tm" id="locktm">7:30</div><div class="dt">Wednesday, January 14</div>
-          <div class="note" data-i="0"><small><span>Calendar</span><span>now</span></small><b>No-heat call · 7:30 AM</b><span>Booked overnight by your AI assistant</span></div>
-          <div class="note" data-i="1" style="margin-top:8px"><small><span>CRM</span><span>9:07 PM</span></small><b>New lead added</b><span>Furnace repair · Grand Rapids</span></div>
-        </div>
-
-        <div class="scr msgs" data-s="review">
-          <div class="who"><div class="av" style="background:var(--sodium)">YC</div><div><b>Your Company</b><span>Text message</span></div></div>
-          <div class="stamp">Thursday 6:12 PM</div>
-          <div class="bub in" data-i="0">Hope the house is toasty again! If we did right by you, would you leave us a quick review? It really helps a small shop.</div>
-          <div class="bub out blue" data-i="1">of course, you guys saved us</div>
-          <div class="stars" data-i="2"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.6 1.4-7.1-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.6 1.4-7.1-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.6 1.4-7.1-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.6 1.4-7.1-5.3-5 7.2-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 18l-6.4 3.6 1.4-7.1-5.3-5 7.2-.9z"/></svg></div>
-          <div class="stamp" data-i="3" style="opacity:0;transition:opacity .4s">Google review posted</div>
-        </div>
-      </div></div>
-    </div>
-
-    <div class="scrollcue" id="cue">Scroll</div>
-  </div>
-</section>
-
-<div class="after">
-<!-- ======================= WHAT I BUILD ======================= -->
-<section class="block" id="build">
+<section class="steps-sec" id="how">
   <div class="wrap">
-    <p class="kicker reveal">What you just watched</p>
-    <h2 class="big reveal">Three automations. Each one pays for itself.</h2>
-    <p class="lede reveal">Each one wires into the tools you already use: your phones, website, CRM and booking system. Nothing new for your staff to learn.</p>
-    <div class="svc-grid">
-      <article class="svc reveal"><time>Fired at 9:05 PM</time><h3>Missed<h3>Missed-call text-back</h3>#8209;call text<h3>Missed-call text-back</h3>#8209;back</h3>
-        <p>A call rings out while you're on a job. Your AI texts the caller within seconds and asks what they need, so they book with you instead of dialing the next shop.</p>
-        <div class="flow"><div><span>When</span>A call goes unanswered</div><div class="ai"><span>AI</span>Texts back, asks, offers a slot</div><div><span>Result</span>Booked, not lost</div></div></article>
-      <article class="svc reveal"><time>Fires in under 60 s</time><h3>Instant lead reply</h3>
-        <p>Someone fills out your website form at 9 PM. A personal reply goes out at 9:01 and the lead is filed in your CRM, while other shops' voicemail is still talking.</p>
-        <div class="flow"><div><span>When</span>A web form comes in</div><div class="ai"><span>AI</span>Writes a reply, files the lead</div><div><span>Result</span>First to answer, any hour</div></div></article>
-      <article class="svc reveal"><time>Fired Thursday 6:12 PM</time><h3>Review requests</h3>
-        <p>You mark a job done; a short, personal request goes out at the right moment. Reviews decide who shows up in Google's map pack, where locals call from.</p>
-        <div class="flow"><div><span>When</span>A job is marked done</div><div class="ai"><span>AI</span>Sends a personal ask</div><div><span>Result</span>Fresh reviews every week</div></div></article>
+    <h2 class="rise">How it works</h2>
+    <p class="sub rise">Three steps. No surprises.</p>
+    <div class="steps">
+      <div class="step rise"><b>1</b><h3>Free call</h3><p>30 minutes. Tell me the idea or the problem.</p></div>
+      <div class="step rise"><b>2</b><h3>Fixed price</h3><p>One number, in writing. No hourly meter.</p></div>
+      <div class="step rise"><b>3</b><h3>I build it</h3><p>It works, and you own all of it.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ======================= PROOF ======================= -->
-<section class="block" id="proof">
+<section id="work">
   <div class="wrap">
-    <p class="kicker reveal">Things I've built</p>
-    <h2 class="big reveal">I use this stuff every day.</h2>
-    <p class="lede reveal">Before I build AI for you, I build it for myself. A few of the things running in my house right now:</p>
-    <div class="proof">
-      <div class="pr reveal"><span>Voice assistant</span><div><h3>A JARVIS for my PC</h3><p>I talk to my computer. It searches years of my notes, answers out loud and files tasks for me. It runs on my own graphics card, not a cloud subscription.</p></div></div>
-      <div class="pr reveal"><span>Always-on agent</span><div><h3>An AI agent on call 24/7</h3><p>A Mac mini runs my assistant around the clock. It coaches my workouts, logs meals from a photo, checks in every night and spots patterns over time.</p></div></div>
-      <div class="pr reveal"><span>Manufacturing</span><div><h3>AI quoting for a machine shop</h3><p>Drop in a customer's drawings and it breaks the job down part by part into a priced, professional quote. Hours of estimating become minutes.</p></div></div>
-      <div class="pr reveal"><span>Retail</span><div><h3>Software for card shops</h3><p>A buy-counter system for trading-card stores: scan, price and pay out over the counter, with multi-store logins.</p></div></div>
-      <div class="pr reveal"><span>Real-time</span><div><h3>Multiplayer games</h3><p>I make online games at <a href="./slopsoftware/">SlopSoftware</a>, load-tested with a thousand connections at once. If I can keep a game in sync, I can keep your lead form in sync with your CRM.</p></div></div>
-      <div class="pr reveal"><span>Live demo</span><div><h3>Skyward</h3><p>A flight-tracking web app I designed, built and host myself. <a href="./skyward/" target="_blank" rel="noopener">Open it and poke around</a>: that's the finish your build gets.</p></div></div>
+    <h2 class="rise">Stuff I've built</h2>
+    <p class="sub rise">Real projects, all running.</p>
+    <div class="work">
+      <article class="card rise"><div class="ph"><video src="./media/jarvis.mp4" poster="./media/jarvis.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>JARVIS</h3><p>I talk to my PC. It answers out loud and runs my notes.</p></div></article>
+      <article class="card rise"><div class="ph"><video src="./media/quote.mp4" poster="./media/quote.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>AI quoting tool</h3><p>Turns a machine shop's drawings into priced quotes.</p></div></article>
+      <article class="card rise"><div class="ph"><video src="./media/cards.mp4" poster="./media/cards.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>Card-shop software</h3><p>Scan, price and buy cards over the counter.</p></div></article>
+      <article class="card rise"><div class="ph"><video src="./media/agent.mp4" poster="./media/agent.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>24/7 AI assistant</h3><p>Runs my reminders and check-ins over Discord.</p></div></article>
+      <a class="card rise" href="./slopsoftware/"><div class="ph"><video src="./media/games.mp4" poster="./media/games.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>Multiplayer games</h3><p>Online games for my friends, built from scratch.</p><span class="go">See the games →</span></div></a>
+      <a class="card rise" href="./skyward/" target="_blank" rel="noopener"><div class="ph"><video src="./media/flight.mp4" poster="./media/flight.jpg" muted loop playsinline preload="none"></video></div><div class="tx"><h3>Skyward</h3><p>A live flight tracker you can try right now.</p><span class="go">Try it →</span></div></a>
     </div>
   </div>
 </section>
 
-<!-- ======================= WHY ======================= -->
-<section class="block" id="why">
+<section id="studio">
+  <div class="wrap reel">
+    <div>
+      <h2 class="rise">Every game starts with a splat.</h2>
+      <p class="sub rise" style="margin-bottom:28px">SlopSoftware is my game studio. Same builder, same polish, pointed at your project.</p>
+      <a class="btn glass rise" href="./slopsoftware/">Follow the studio</a>
+    </div>
+    <div class="vid rise"><video id="reel" src="./media/sting.mp4" poster="./media/sting.jpg" muted loop playsinline preload="metadata"></video><button id="snd" type="button">🔊 Sound on</button></div>
+  </div>
+</section>
+
+<section class="center" id="ideas">
   <div class="wrap">
-    <p class="kicker reveal">Straight answers</p>
-    <h2 class="big reveal">Why hire one guy in Michigan?</h2>
-    <div class="why">
-      <div class="reveal"><h3>The AI runs on my hardware</h3><p>I run the models on machines I own and manage, not rented cloud seats. Your customer data stays there, and there are no per-message AI fees padding your bill.</p></div>
-      <div class="reveal"><h3>No agency, no meter</h3><p>No account managers and no hourly billing. One builder, a fixed quote in writing, and the same person on the phone when you need a change.</p></div>
-      <div class="reveal"><h3>You own it</h3><p>Accounts, logins, everything I build is yours. Cancel the care plan any time and it all stays with you.</p></div>
+    <h2 class="rise">Not sure what you need?</h2>
+    <p class="sub rise">Here's what people usually ask for.</p>
+    <div class="chips rise">
+      <span class="chip">AI receptionist</span><span class="chip">Missed-call text-back</span><span class="chip">Lead follow-up</span>
+      <span class="chip">Chatbot for your docs</span><span class="chip">Quote &amp; invoice tools</span><span class="chip">Dashboards</span>
+      <span class="chip">Discord bots</span><span class="chip">Websites</span><span class="chip">Games</span><span class="chip">Your weird idea</span>
     </div>
   </div>
 </section>
 
-<!-- ======================= PRICING ======================= -->
-<section class="block" id="pricing">
+<section class="final" id="contact">
+  <div class="bg" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker reveal">Pricing</p>
-    <h2 class="big reveal">Fixed prices, in writing.</h2>
-    <p class="lede reveal">We talk, you get a number, the number doesn't move.</p>
-    <div class="prices">
-      <article class="price reveal"><div class="nm">The build</div><div class="amt"><small>from</small>$1,000</div><p>One automation, installed and working.</p>
-        <ul><li>Free call first, then a fixed price in writing</li><li>Wired into your phones, website, CRM or booking tool</li><li>Tested against real jobs before it goes live</li><li>You own it outright</li></ul></article>
-      <article class="price reveal"><div class="nm">The care plan · optional</div><div class="amt"><small>from</small>$250<sub>/mo</sub></div><p>Keeps it healthy after launch. Month to month.</p>
-        <ul><li>Monitoring: I usually know it broke before you do</li><li>Fixes when your other software changes underneath it</li><li>A monthly plain-English report of what it caught</li><li>Cancel anytime; everything stays yours</li></ul></article>
-    </div>
-    <aside class="pilot reveal">
-      <div><div class="slots">2 pilot slots open</div><h3>Free builds for two Michigan businesses</h3>
-        <p>I'm building my local case studies, so the first two Michigan businesses get a full build at no charge. In return, we measure the results together and I publish a short case study with your name on it.</p></div>
-      <a class="btn ghost" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Ask about a pilot slot</a>
-    </aside>
+    <img class="m rise" src="./slopsoftware/mark.png" alt="">
+    <h2 class="rise">Let's build your thing.</h2>
+    <p class="rise">The call is free. Worst case, you leave with a plan.</p>
+    <a class="btn goo rise" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call</a>
+    <a class="mail rise" href="mailto:tyler.jaron10@gmail.com">or email tyler.jaron10@gmail.com</a>
   </div>
 </section>
-
-<!-- ======================= FINALE ======================= -->
-<section class="finale" id="contact">
-  <div class="wrap reveal">
-    <p class="clockline" aria-hidden="true">9:04</p>
-    <h2>Tonight, <em>who answers?</em></h2>
-    <p>Grab a free call. Tell me the part of your week that leaks money, whether it's missed calls, slow follow-up or chasing reviews, and I'll tell you what I'd build and what it costs.</p>
-    <a class="btn amber" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call</a>
-    <span class="alt">or email <a href="mailto:tyler.jaron10@gmail.com">tyler.jaron10@gmail.com</a></span>
-  </div>
-</section>
-</div>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>Tyler · Michigan · founder of <a href="./slopsoftware/">SlopSoftware</a></span>
-    <nav><a href="https://cal.com/slopsoftware">Book a call</a><a href="https://www.youtube.com/@slopsoftware">YouTube</a><a href="https://www.tiktok.com/@slopsoftware">TikTok</a><a href="https://instagram.com/slopsoftware">Instagram</a><a href="https://x.com/slopsoftware">X</a></nav>
-    <span>One hand-written HTML file. No trackers, no cookies.</span>
-  </div>
+  <span>© SlopSoftware · Tyler · Michigan</span>
+  <nav><a href="https://www.youtube.com/@slopsoftware">YouTube</a><a href="https://www.tiktok.com/@slopsoftware">TikTok</a><a href="https://instagram.com/slopsoftware">Instagram</a><a href="https://x.com/slopsoftware">X</a><a href="./slopsoftware/">Games</a></nav>
 </footer>
 
 <script>
 (() => {
-const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const lerp = (a, b, t) => a + (b - a) * t;
-const smooth = t => t * t * (3 - 2 * t);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 30), {passive: true});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
 
-/* ---------------- chapters on the film's scroll ---------------- */
-const film = $("#film"), chs = $$(".ch"), N = chs.length;
-// chapter centers along film progress
-const C = [0.04, 0.19, 0.34, 0.5, 0.64, 0.79, 0.95];
-// sky moods per chapter: cold, ring, ai, dawn
-const MOOD = [[.55,0,0,0],[1,0,0,0],[.55,1,0,0],[.2,.35,1,0],[0,0,.65,0],[0,0,.12,1],[0,0,0,.72]];
-// clock keyframes (minutes since Tue 00:00)
-const TK = [[0,21*60+4],[.19,21*60+4.6],[.34,21*60+5],[.5,21*60+5.7],[.64,21*60+7],[.72,21*60+40],[.79,24*60+7*60+30],[.88,24*60+7*60+31],[.95,48*60+18*60+12],[1,48*60+18*60+13]];
-const DAYS = ["TUESDAY","WEDNESDAY","THURSDAY"], TEMPS = ["11°F · SNOW","14°F · CLEAR","26°F · CLOUDY"];
-function clockAt(p){
-  let i = 0; while (i < TK.length - 2 && p > TK[i+1][0]) i++;
-  const [p0,m0] = TK[i], [p1,m1] = TK[i+1];
-  return lerp(m0, m1, clamp((p - p0) / (p1 - p0)));
+// live stars over the photo: twinkles + the odd shooting star
+const cv = document.getElementById('stars'), cx = cv.getContext('2d');
+let W, H, stars = [], shoot = null;
+function size(){ const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = cv.offsetWidth * d; H = cv.height = cv.offsetHeight * d;
+  stars = Array.from({length: Math.round(W * H / 9000)}, () => ({x: Math.random() * W, y: Math.random() * H * .75, r: Math.random() * 1.3 * d + .3, p: Math.random() * 6.3, s: .6 + Math.random() * 2.2})); }
+size(); addEventListener('resize', size);
+function draw(t){
+  t /= 1000; cx.clearRect(0, 0, W, H);
+  for (const s of stars) { const a = .25 + .75 * Math.pow(.5 + .5 * Math.sin(t * s.s + s.p), 3);
+    cx.globalAlpha = a; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.3); cx.fill(); }
+  if (!shoot && Math.random() < .006) shoot = {x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .35, life: 0};
+  if (shoot) { shoot.life += .022; const L = shoot.life, x = shoot.x - L * W * .35, y = shoot.y + L * W * .14;
+    const g = cx.createLinearGradient(x, y, x + 160, y - 64); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(200,170,255,0)');
+    cx.globalAlpha = Math.sin(Math.PI * Math.min(1, L)); cx.strokeStyle = g; cx.lineWidth = 2.2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 160, y - 64); cx.stroke();
+    if (L >= 1) shoot = null; }
+  cx.globalAlpha = 1;
+  if (!RM) requestAnimationFrame(draw);
 }
-function fmt(m){
-  const d = Math.floor(m / 1440), mm = Math.floor(m % 1440), h = Math.floor(mm / 60), mi = mm % 60;
-  const h12 = (h % 12) || 12;
-  return {t: `${h12}:${String(mi).padStart(2,"0")} ${h < 12 ? "AM" : "PM"}`, short: `${h12}:${String(mi).padStart(2,"0")}`, d: Math.min(2, d)};
-}
+requestAnimationFrame(draw);
 
-const screens = Object.fromEntries($$(".scr").map(s => [s.dataset.s, s]));
-const device = $(".device"), whose = $("#whose"), clk = $("#clk"), day = $("#day"), sbt = $("#sbt"), cue = $("#cue");
-const bars = $$(".bar"), stage = $(".stage");
-// which phone screen in which chapter, and whose phone
-const SCREEN = [null, "thermo", "calls", "msgs", "msgs", "lock", "review"];
-const WHOSE  = ["", "Her thermostat", "Her phone", "Her phone", "Her phone", "Your phone", "Her phone"];
+// card clips play while on screen
+const cio = new IntersectionObserver(es => es.forEach(e => { const vd = e.target; if (e.isIntersecting) { vd.preload = 'auto'; vd.play().catch(() => {}); } else vd.pause(); }), {threshold: .35});
+document.querySelectorAll('.card video').forEach(vd => cio.observe(vd));
+// the studio reel plays when it's on screen
+const v = document.getElementById('reel'), snd = document.getElementById('snd');
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), {threshold: .4}).observe(v);
+snd.onclick = () => { v.muted = !v.muted; snd.textContent = v.muted ? '🔊 Sound on' : '🔇 Sound off'; if (!v.muted) { v.currentTime = 0; v.play(); } };
 
-let target = {p: 0, after: 0}, cur = {p: 0, after: 0};
-let mood = [.55,0,0,0];
-
-function filmProgress(){
-  const r = film.getBoundingClientRect();
-  const span = film.offsetHeight - innerHeight;
-  return {p: clamp(-r.top / span), after: clamp((-r.top - span) / innerHeight)};
-}
-
-function moodAt(p){
-  // weighted blend of chapter moods by proximity
-  let i = 0; while (i < C.length - 2 && p > C[i+1]) i++;
-  const t = smooth(clamp((p - C[i]) / (C[i+1] - C[i])));
-  return MOOD[i].map((v, k) => lerp(v, MOOD[i+1][k], t));
-}
-
-function render(p, after){
-  // chapter visibility
-  const half = 0.075;
-  let active = 0, best = 9;
-  chs.forEach((el, i) => {
-    const d = (p - C[i]) / half;               // -1..1 inside the chapter
-    const first = i === 0 && p < C[0], last = i === N - 1 && p > C[N-1];
-    let o = clamp(1.35 - Math.abs(d) * 1.1);
-    if (first || last) o = 1;
-    o = smooth(o);
-    if (Math.abs(p - C[i]) < best) { best = Math.abs(p - C[i]); active = i; }
-    el.style.opacity = o;
-    el.style.visibility = o < .01 ? "hidden" : "visible";
-    if (!RM) {
-      const y = (first || last) ? 0 : -d * 34;
-      el.style.transform = innerWidth > 900 ? `translateY(calc(-50% + ${y}px))` : `translateY(${y}px)`;
-      el.style.filter = o > .98 ? "none" : `blur(${(1 - o) * 10}px)`;
-    }
-  });
-  // lift the final chapter as the film ends
-  if (after > 0) $(".stage").style.opacity = 1 - smooth(clamp(after * 1.4));
-  else $(".stage").style.opacity = 1;
-
-  // clock
-  const f = fmt(clockAt(p));
-  clk.textContent = f.t; day.textContent = `${DAYS[f.d]} · ${TEMPS[f.d]}`; sbt.textContent = f.short;
-  $("#locktm").textContent = f.d >= 1 && p < .88 ? f.short : "7:31";
-
-  // device
-  const scr = SCREEN[active];
-  const showDev = p > C[1] - .06;
-  device.style.opacity = smooth(clamp((p - (C[1] - .07)) / .05));
-  if (!RM) device.style.transform = `translateY(${(1 - clamp((p - (C[1] - .07)) / .06)) * 60}px) rotate(${lerp(-3, 3, p)}deg)`;
-  whose.textContent = showDev ? WHOSE[active] : "";
-  for (const k in screens) screens[k].classList.toggle("on", k === scr);
-
-  // per-screen micro-timelines (local progress inside a chapter)
-  const lp = i => clamp((p - (C[i] - half)) / (half * 2));
-  // thermostat falls
-  const tdeg = Math.round(lerp(61, 54, lp(1)));
-  $("#tmp").textContent = tdeg + "°"; $("#dial").style.setProperty("--deg", lerp(140, 60, lp(1)) + "deg");
-  // calls ring then voicemail
-  const cl = lp(2);
-  $$(".call").forEach((c, i) => {
-    c.classList.toggle("on", cl > i * .18);
-    const st = $(".st", c), vm = cl > i * .18 + .22;
-    st.textContent = vm ? (i === 2 ? "missed" : "voicemail") : "calling…";
-    st.className = "st " + (vm ? "vm" : "ring");
-  });
-  // texts appear across chapters 3-4
-  const m = clamp((p - (C[3] - half * .9)) / (C[4] - C[3] + half * .6));
-  $$('[data-s="msgs"] .bub').forEach((b, i) => b.classList.toggle("on", m > i * .19));
-  // lock notifications
-  const ln = lp(5); $$(".note").forEach((n, i) => n.classList.toggle("on", ln > .25 + i * .2));
-  // review
-  const rv = lp(6);
-  $$('[data-s="review"] .bub').forEach((b, i) => b.classList.toggle("on", rv > .02 + i * .1));
-  $$('[data-s="review"] .stars svg').forEach((s, i) => s.classList.toggle("on", rv > .2 + i * .05));
-  $('[data-s="review"] [data-i="3"]').style.opacity = rv > .48 ? 1 : 0;
-
-  // cinema bars while the film plays
-  const bh = (p > .01 && after < 1) ? smooth(clamp(p / .06)) * (1 - smooth(clamp(after * 1.6))) : 0;
-  bars.forEach(b => b.style.height = (bh * (innerWidth > 900 ? 7 : 2.5)) + "vh");
-  cue.style.opacity = 1 - clamp(p / .03);
-
-  // sky mood
-  const target = after > 0 ? MOOD[6].map((v, k) => lerp(v, [.25,0,.18,0][k], smooth(clamp(after * 1.2)))) : moodAt(p);
-  return {mood: target, dim: smooth(clamp(after * 1.3)) * .62};
-}
-
-/* ---------------- the sky: one fragment shader ---------------- */
-const cv = $("#sky");
-const gl = cv.getContext("webgl", {antialias: false, alpha: false, powerPreference: "high-performance"});
-let prog, U = {};
-const FS = `
-precision highp float;
-uniform vec2 R; uniform float T; uniform vec4 W; uniform float D; uniform vec2 M;
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float h1(float x){return fract(sin(x*91.7)*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
-float hill(float x,float o,float s,float a){return o+a*fbm(vec2(x*s+o*13.,o))+a*.4*sin(x*1.7+o*9.);}
-void main(){
-  vec2 uv=gl_FragCoord.xy/R; float asp=R.x/R.y;
-  vec2 p=(gl_FragCoord.xy-.5*R)/R.y;
-  float cold=W.x, ring=W.y, ai=W.z, dawn=W.w;
-  // sky
-  vec3 night=mix(vec3(.018,.035,.07),vec3(.06,.10,.18),pow(uv.y,1.4));
-  night+=vec3(.05,.03,.0)*smoothstep(.5,0.,uv.y)*(1.-cold*.6);           // sodium glow over town
-  vec3 dsky=mix(vec3(1.,.66,.45),vec3(.30,.42,.66),pow(clamp(uv.y*1.15,0.,1.),.75));
-  vec3 col=mix(night,dsky,dawn);
-  // aurora-ish cold veil
-  float veil=fbm(vec2(p.x*1.2+T*.02,p.y*3.-T*.03));
-  col+=cold*vec3(.10,.22,.38)*smoothstep(.45,.9,veil)*smoothstep(-.1,.45,p.y)*(1.-dawn);
-  // stars
-  vec2 sp=p*70.; vec2 si=floor(sp);
-  float star=step(.993,h(si))*smoothstep(.45,.0,length(fract(sp)-.5))*smoothstep(-.05,.35,p.y);
-  col+=star*(1.-dawn)*vec3(.85,.92,1.)*(.55+.45*sin(T*2.3+h(si)*60.));
-  // sun
-  vec2 sun=vec2(-.42,-.13); float sd=length(p-sun);
-  col+=dawn*(vec3(1.,.62,.35)*exp(-sd*2.6)*.9+vec3(1.,.93,.78)*smoothstep(.075,.06,sd));
-  // far hills + town
-  float y1=hill(p.x,-.2,1.1,.07);
-  float y2=hill(p.x,-.33,.7,.09);
-  vec3 farSnow=mix(vec3(.05,.08,.14),vec3(.86,.72,.70),dawn);
-  vec3 nearSnow=mix(vec3(.03,.05,.09),vec3(.95,.82,.76),dawn);
-  if(p.y<y1){ float s=smoothstep(0.,.02,y1-p.y); col=mix(col,farSnow*(.85+.15*fbm(p*20.)),.95*s+.05);
-    // windows
-    vec2 wp=vec2(p.x*70.,(p.y-y1)*70.); vec2 wi=floor(wp);
-    float win=step(.9,h(wi+2.3))*step(wi.y,-1.)*step(-6.,wi.y)*smoothstep(.42,.2,abs(fract(wp.x)-.5))*smoothstep(.42,.2,abs(fract(wp.y)-.5));
-    float lit=clamp(.55+ai*.6-dawn*.7,0.,1.); col+=win*lit*vec3(1.,.70,.32)*(.7+.3*sin(T*.7+wi.x));
-  }
-  // bokeh street lights along the far ridge
-  for(int i=0;i<28;i++){ float fi=float(i);
-    float x=(h1(fi+.3)-.5)*asp*1.05; float y=hill(x,-.2,1.1,.07)-.005-h1(fi+4.)*.03;
-    float r=.004+h1(fi+9.)*.006; float d=length(p-vec2(x,y));
-    col+=(1.-dawn*.85)*vec3(1.,.70,.33)*(smoothstep(r,0.,d)*1.2+exp(-d*90.)*.35)*(.6+.4*sin(T*1.3+fi));
-  }
-  if(p.y<y2){ float s=smoothstep(0.,.015,y2-p.y); col=mix(col,nearSnow*(.8+.25*fbm(p*9.+3.)),s);
-    col+=smoothstep(.012,0.,abs(p.y-y2))*mix(vec3(.25,.35,.5),vec3(1.,.85,.7),dawn)*.35; }
-  // ringing: pulse rings from the phone
-  vec2 rp=vec2(asp*.5*.42,.02); float rd=length(p-rp);
-  float rings=0.; for(int k=0;k<4;k++){ float ph=fract(T*.55+float(k)*.25); rings+=smoothstep(.01,0.,abs(rd-ph*1.1))*(1.-ph)*(1.-ph); }
-  col+=ring*(rings*vec3(1.,.36,.22)*1.6+exp(-rd*5.)*vec3(.9,.25,.12)*.45);
-  // AI: threads of light flowing toward the phone
-  for(int i=0;i<7;i++){ float fi=float(i);
-    float k=clamp((p.x+asp*.5)/(rp.x+asp*.5),0.,1.);                       // 0 at left edge, 1 at phone
-    float off=(fi-3.)*.075*(1.-k*k)+.06*sin(p.x*3.1+T*.9+fi*1.7)*(1.-k)+.03*fbm(vec2(p.x*2.+T*.2,fi));
-    float y=rp.y+off; float d=abs(p.y-y);
-    float pulse=pow(.5+.5*sin((k*1.6-T*.45+fi*.37)*6.2832),24.)*2.5;
-    vec3 tc=mix(vec3(.5,.75,.95),vec3(1.,.72,.35),k);
-    col+=ai*step(p.x,rp.x)*tc*(smoothstep(.006,0.,d)*.6+exp(-d*120.)*.25)*(.45+pulse);
-  }
-  col+=ai*exp(-rd*7.)*vec3(1.,.7,.35)*.6;
-  // snow, 4 parallax layers
-  float wind=M.x*.25+.15*sin(T*.21);
-  for(int l=0;l<4;l++){ float fl=float(l);
-    float sc=7.+fl*5.;
-    vec2 q=p*sc; q.y+=T*(.55+fl*.32); q.x+=wind*T*(.3+fl*.2)+sin(q.y*.35+fl*2.)*.45;
-    vec2 c=floor(q); vec2 f=fract(q)-.5;
-    vec2 j=(vec2(h(c+fl),h(c+fl+5.7))-.5)*.75;
-    float sz=(.05+.06*h(c+2.2))*(1.2-fl*.18);
-    float flake=smoothstep(sz,sz*.25,length(f-j))*step(.62-cold*.28,h(c+fl*3.1));
-    col+=flake*vec3(.88,.93,1.)*(.22+fl*.14)*(1.-.75*dawn)*(.6+cold*.6);
-  }
-  // frost creeping in from the edges
-  vec2 e=(uv-.5)*vec2(asp,1.); float r=length(e);
-  float fr=smoothstep(.62,1.05,r+.32*fbm(p*7.+1.3)-.08)*cold;
-  col=mix(col,vec3(.72,.86,1.),fr*.32);
-  // grade
-  col=mix(col,col*.32+vec3(.008,.016,.032),D);
-  col*=1.-.55*pow(clamp(r*.95,0.,1.),2.3);
-  col=pow(col,vec3(.95));
-  col+=(h(gl_FragCoord.xy+fract(T*7.)*113.)-.5)*.03;
-  gl_FragColor=vec4(col,1.);
-}`;
-const VS = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
-function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
-let ok = !!gl;
-try {
-  if (ok) {
-    prog = gl.createProgram();
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-    gl.useProgram(prog);
-    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
-    const a = gl.getAttribLocation(prog, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    for (const k of ["R","T","W","D","M"]) U[k] = gl.getUniformLocation(prog, k);
-  }
-} catch (e) { console.warn("sky off:", e); ok = false; }
-if (!ok) { cv.remove(); document.documentElement.classList.add("nosky"); }
-
-let scale = Math.min(devicePixelRatio || 1, 1.5) * (innerWidth < 900 ? .55 : .7);
-function size(){ if (!ok) return; cv.width = Math.round(innerWidth * scale); cv.height = Math.round(innerHeight * scale); gl.viewport(0, 0, cv.width, cv.height); }
-addEventListener("resize", size); size();
-
-let mx = 0, smx = 0;
-addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; }, {passive: true});
-
-let dim = 0, last = performance.now(), slow = 0, t0 = performance.now();
-function frame(now){
-  const dt = Math.min(.05, (now - last) / 1000); last = now;
-  target = filmProgress();
-  const k = RM ? 1 : 1 - Math.pow(.0009, dt);           // smooth catch-up
-  cur.p = lerp(cur.p, target.p, k); cur.after = lerp(cur.after, target.after, k);
-  const out = render(cur.p, cur.after);
-  for (let i = 0; i < 4; i++) mood[i] = lerp(mood[i], out.mood[i], RM ? 1 : 1 - Math.pow(.02, dt));
-  dim = lerp(dim, out.dim, RM ? 1 : 1 - Math.pow(.02, dt));
-  stage.style.setProperty('--scrim', (.32 + mood[3] * .4).toFixed(3));
-  smx = lerp(smx, mx, 1 - Math.pow(.05, dt));
-  if (ok) {
-    gl.uniform2f(U.R, cv.width, cv.height);
-    gl.uniform1f(U.T, RM ? 12.0 : (now - t0) / 1000);
-    gl.uniform4f(U.W, mood[0], mood[1], mood[2], mood[3]);
-    gl.uniform1f(U.D, dim); gl.uniform2f(U.M, smx, 0);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    // adaptive resolution: drop render scale if frames are slow
-    if (dt > .028) { if (++slow > 40 && scale > .4) { scale *= .85; size(); slow = 0; } } else slow = Math.max(0, slow - 1);
-  }
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
-
-/* ---------------- reveals after the film ---------------- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .15, rootMargin: "0px 0px -8% 0px"});
-$$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+// Sloppy: eyes follow you, blinks, squishes when poked
+const blob = document.getElementById('blob'), body = document.getElementById('body'), pupils = document.getElementById('pupils'),
+      eyes = document.getElementById('eyes'), bubble = document.getElementById('bubble');
+let px = 0, py = 0, tx = 0, ty = 0, squish = 0, t0 = performance.now(), nextBlink = 2.5;
+addEventListener('pointermove', e => { const r = blob.getBoundingClientRect(), dx = e.clientX - (r.left + r.width * .52), dy = e.clientY - (r.top + r.height * .47), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 400); tx = dx / d * 22 * k; ty = dy / d * 26 * k; }, {passive: true});
+const lines = ['hi 👋', 'got an idea?', 'i build stuff', 'boop', 'book a call!', 'praise the slop'];
+let li = 0;
+blob.addEventListener('click', () => { squish = 1; li = (li + 1) % lines.length; bubble.textContent = lines[li]; bubble.classList.add('on'); clearTimeout(blob._t); blob._t = setTimeout(() => bubble.classList.remove('on'), 1800); });
+setTimeout(() => { bubble.classList.add('on'); setTimeout(() => bubble.classList.remove('on'), 2200); }, 1400);
+(function tick(now){
+  const t = (now - t0) / 1000;
+  px += (tx - px) * .12; py += (ty - py) * .12; pupils.setAttribute('transform', `translate(${px.toFixed(2)} ${py.toFixed(2)})`);
+  squish *= .9; const w = RM ? 0 : Math.sin(t * 2.4) * .02, s = Math.sin(t * 22) * squish * .16;
+  body.style.transform = `scale(${1 + w + s}, ${1 - w - s * 1.2})`;
+  let b = 1; if (t > nextBlink) { const k = (t - nextBlink) / .16; b = k < 1 ? Math.abs(1 - 2 * k) : 1; if (k >= 1) nextBlink = t + 2.5 + Math.random() * 3; }
+  eyes.style.transform = `scaleY(${Math.max(.08, b)})`;
+  requestAnimationFrame(tick);
+})(t0);
 })();
 </script>
 </body>
