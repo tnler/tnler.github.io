@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLOPSOFTWARE — you are doing work a machine should do</title>
+<meta name="description" content="I build AI assistants, automations and tools for businesses. Free call, fixed price, yours forever.">
+<meta property="og:title" content="You are doing work a machine should do.">
+<meta property="og:description" content="I build the machine. Free call, fixed price, yours forever.">
+<meta property="og:image" content="https://tnler.github.io/og.png">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23eee' stroke-width='3'/%3E%3Cpath d='M32 6v52M6 32h52' stroke='%23eee' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--k:#050505;--k2:#0d0d0d;--w:#ededed;--dim:#7a7a7a;--faint:#2a2a2a;--line:rgba(237,237,237,.12);
+  --chrome:linear-gradient(180deg,#ffffff 0%,#d9d9d9 22%,#8c8c8c 48%,#f4f4f4 52%,#9a9a9a 78%,#e8e8e8 100%);
+  --disp:"Syncopate",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body,main{max-width:100vw}
+body{margin:0;background:var(--k);color:var(--w);font:400 15px/1.7 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;
+  background-image:radial-gradient(#fff 1px,transparent 1px);background-size:4px 4px}
+a{color:inherit}
+::selection{background:var(--w);color:var(--k)}
+:focus-visible{outline:1px solid var(--w);outline-offset:4px}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px}
+.lbl{font:500 11px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--dim)}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;mix-blend-mode:difference}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font:700 13px var(--disp);letter-spacing:.32em;text-decoration:none}
+header nav{display:flex;gap:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+header nav a{text-decoration:none;opacity:.75}header nav a:hover{opacity:1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:14px;text-decoration:none;font:500 13px var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  padding:18px 26px;border:1px solid var(--w);background:var(--w);color:var(--k);transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--w)}
+.btn i{font-style:normal;transition:transform .25s}.btn:hover i{transform:translateX(5px)}
+.btn.ghost{background:transparent;color:var(--w);border-color:var(--line)}.btn.ghost:hover{border-color:var(--w)}
+
+/* corner ticks (Y2K UI chrome) */
+.frame{position:relative}
+.frame::before,.frame::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--dim)}
+.frame::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:38px}
+h1{font:700 clamp(34px,5.4vw,78px)/1.02 var(--disp);letter-spacing:-.02em;text-transform:uppercase;margin:0}
+.chrome{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(15px,1.3vw,18px);color:#bdbdbd;max-width:34em;margin:30px 0 40px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.sigil{justify-self:center;width:min(440px,80vw);aspect-ratio:1;position:relative;perspective:900px}
+.sigil svg{width:100%;height:100%;overflow:visible}
+.ring{transform-origin:50% 50%;transform-box:fill-box}
+.spin1{animation:spin 38s linear infinite}.spin2{animation:spin 26s linear infinite reverse}.spin3{animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb{position:absolute;inset:23%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0%,#cfcfcf 14%,#6d6d6d 42%,#1a1a1a 70%,#000 100%);
+  box-shadow:0 0 80px rgba(255,255,255,.08),inset -18px -24px 50px rgba(0,0,0,.7);animation:breathe 7s ease-in-out infinite}
+.orb::after{content:"";position:absolute;inset:8% 30% 62% 14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.85),transparent);filter:blur(2px)}
+@keyframes breathe{50%{transform:scale(1.035)}}
+.coords{position:absolute;font-size:10px;letter-spacing:.2em;color:var(--dim)}
+
+/* ticker */
+.ticker{position:relative;z-index:1;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0}
+.ticker div{display:inline-block;font:700 13px var(--disp);letter-spacing:.4em;animation:tick 40s linear infinite}
+.ticker span{color:var(--dim);margin:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative;z-index:1;padding:150px 0}
+.head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:70px;align-items:end}
+h2{font:700 clamp(26px,3.6vw,52px)/1.05 var(--disp);letter-spacing:-.01em;text-transform:uppercase;margin:0}
+
+/* signs */
+.signs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.signs li{display:grid;grid-template-columns:220px 1fr auto;gap:40px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .35s,background .35s}
+.signs li:hover{background:rgba(255,255,255,.025);padding-left:14px}
+.signs .n{font-size:12px;letter-spacing:.2em;color:var(--dim)}
+.signs .t{font-size:clamp(17px,1.7vw,24px);font-weight:300;color:var(--w)}
+.signs .c{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.verdict{margin-top:60px;display:grid;grid-template-columns:220px 1fr;gap:40px}
+.verdict p{font:700 clamp(18px,2vw,28px)/1.35 var(--disp);text-transform:uppercase;margin:0;max-width:26em}
+
+/* machine */
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
+.cell{padding:34px 24px 30px;border-right:1px solid var(--line);min-height:250px;display:flex;flex-direction:column;transition:background .3s,color .3s}
+.cell:last-child{border-right:0}
+.cell:hover{background:var(--w);color:var(--k)}
+.cell:hover .lbl,.cell:hover p{color:#444}
+.cell svg{width:34px;height:34px;margin:26px 0 auto}
+.cell h3{font:700 15px/1.25 var(--disp);letter-spacing:.06em;text-transform:uppercase;margin:24px 0 10px}
+.cell p{margin:0;font-size:13px;color:var(--dim);line-height:1.6}
+
+/* ritual */
+.ritual{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:40px 34px 0 0}
+.step .rn{font:400 clamp(56px,6vw,96px)/1 var(--disp);color:transparent;-webkit-text-stroke:1px #555;margin-bottom:26px}
+.step h3{font:700 18px var(--disp);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.step p{margin:0;color:var(--dim);max-width:22em}
+
+/* statement */
+.statement{padding:170px 0;text-align:center}
+.statement p{font:700 clamp(26px,4.4vw,64px)/1.12 var(--disp);text-transform:uppercase;letter-spacing:-.015em;margin:0 auto;max-width:15em}
+.statement .lbl{display:block;margin-top:40px}
+
+/* final */
+.final{padding:120px 0 150px;text-align:center}
+.final .box{padding:90px 30px;border:1px solid var(--line)}
+.final h2{font-size:clamp(44px,8vw,120px);margin-bottom:24px}
+.final p{color:var(--dim);margin:0 0 44px}
+.final .mail{display:block;margin-top:26px;font-size:13px;color:var(--dim);text-decoration:none}
+.final .mail:hover{color:var(--w)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;padding:28px 28px 40px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none}footer a:hover{color:var(--w)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  header nav{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .sigil{width:min(300px,70vw);order:-1;margin-bottom:10px}
+  .head,.verdict{grid-template-columns:1fr;gap:14px}
+  .signs li{grid-template-columns:1fr;gap:6px;padding:24px 0}
+  .signs .c{display:none}
+  .grid5{grid-template-columns:1fr 1fr}
+  .cell{border-bottom:1px solid var(--line);min-height:0}
+  .cell:nth-child(2n){border-right:0}
+  .ritual{grid-template-columns:1fr}
+  section{padding:100px 0}
+  .statement{padding:110px 0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#top">SLOPSOFTWARE</a><nav><a href="#signs">Signs</a><a href="#machine">Machine</a><a href="#ritual">Process</a><a href="#call">Contact</a></nav></div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="meta"><span class="lbl">SlopSoftware</span><span class="lbl">Est. 2026</span><span class="lbl">Michigan, USA</span></div>
+      <h1 data-scramble>You are doing work <span class="chrome">a machine</span> should do.</h1>
+      <p class="lead">I build the machine. AI assistants, automations and tools, built for your business, owned by you.</p>
+      <div class="ctas"><a class="btn" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call <i>→</i></a><a class="btn ghost" href="#signs">Read the signs</a></div>
+    </div>
+    <div class="sigil" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none" stroke="#ededed">
+        <g class="ring spin1" opacity=".55"><circle cx="200" cy="200" r="196" stroke-width=".6"/><circle cx="200" cy="200" r="182" stroke-width=".6" stroke-dasharray="2 7"/>
+          <g stroke-width=".8"><path d="M200 0v18M200 382v18M0 200h18M382 200h18"/></g>
+          <text x="200" y="14" fill="#7a7a7a" stroke="none" font-family="IBM Plex Mono" font-size="7" letter-spacing="3" text-anchor="middle">N 42.7°</text></g>
+        <g class="ring spin2" opacity=".8"><ellipse cx="200" cy="200" rx="168" ry="64" stroke-width=".8"/><ellipse cx="200" cy="200" rx="64" ry="168" stroke-width=".8"/>
+          <circle cx="368" cy="200" r="3" fill="#ededed"/><circle cx="200" cy="32" r="2" fill="#ededed"/></g>
+        <g class="ring spin3" opacity=".4"><path d="M200 40 L338.6 280 L61.4 280 Z" stroke-width=".6"/><path d="M200 360 L61.4 120 L338.6 120 Z" stroke-width=".6"/></g>
+      </svg>
+      <div class="orb"></div>
+      <span class="coords" style="left:0;bottom:0">SIG.001</span><span class="coords" style="right:0;top:0">◇ ACTIVE</span>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>AUTOMATE<span>✦</span>ASSIST<span>✦</span>ANSWER<span>✦</span>QUOTE<span>✦</span>REMEMBER<span>✦</span>FOLLOW UP<span>✦</span>BUILD<span>✦</span>AUTOMATE<span>✦</span>ASSIST<span>✦</span>ANSWER<span>✦</span>QUOTE<span>✦</span>REMEMBER<span>✦</span>FOLLOW UP<span>✦</span>BUILD<span>✦</span></div></div>
+
+<section id="signs">
+  <div class="wrap">
+    <div class="head rv"><span class="lbl">01 / The signs</span><h2 data-scramble>You already know.</h2></div>
+    <ul class="signs">
+      <li class="rv"><span class="n">SIGN.01</span><span class="t">You answer the same questions every single day.</span><span class="c">Hours / week</span></li>
+      <li class="rv"><span class="n">SIGN.02</span><span class="t">New leads wait hours for a reply. Some never get one.</span><span class="c">Lost revenue</span></li>
+      <li class="rv"><span class="n">SIGN.03</span><span class="t">Someone copies information from one app into another.</span><span class="c">Busywork</span></li>
+      <li class="rv"><span class="n">SIGN.04</span><span class="t">Quotes, reports and follow-ups take days, not minutes.</span><span class="c">Slow</span></li>
+      <li class="rv"><span class="n">SIGN.05</span><span class="t">You've said "we should automate that" more than once.</span><span class="c">Still waiting</span></li>
+    </ul>
+    <div class="verdict rv"><span class="lbl">Verdict</span><p>If one of these is true, you're already paying for it. In time, money, or customers.</p></div>
+  </div>
+</section>
+
+<section id="machine">
+  <div class="wrap">
+    <div class="head rv"><span class="lbl">02 / The machine</span><h2 data-scramble>What I build.</h2></div>
+    <div class="grid5 rv">
+      <div class="cell"><span class="lbl">M.01</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="4"/><path d="M20 2v8M20 30v8M2 20h8M30 20h8"/></svg><h3>AI assistants</h3><p>Answers customers, takes messages and books appointments, day or night.</p></div>
+      <div class="cell"><span class="lbl">M.02</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 12h20l-6-6M34 28H14l6 6"/><circle cx="32" cy="12" r="3"/><circle cx="8" cy="28" r="3"/></svg><h3>Automations</h3><p>Your apps talk to each other. Nobody copies and pastes again.</p></div>
+      <div class="cell"><span class="lbl">M.03</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="6" width="28" height="28"/><path d="M6 15h28M15 15v19"/></svg><h3>Internal tools</h3><p>Quoting, dashboards and trackers built for exactly how you work.</p></div>
+      <div class="cell"><span class="lbl">M.04</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="11" y="4" width="18" height="32" rx="3"/><path d="M17 31h6"/></svg><h3>Apps &amp; sites</h3><p>Fast, clean and yours. Built and launched, not just designed.</p></div>
+      <div class="cell"><span class="lbl">M.05</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 4l14 8v16l-14 8-14-8V12z"/><path d="M20 4v32M6 12l28 16M34 12L6 28"/></svg><h3>Anything else</h3><p>Got a strange idea? Those are my favorite.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="wrap rv"><p data-scramble>Most businesses won't do this for years. <span class="chrome">That is the advantage.</span></p><span class="lbl">— Tyler, founder</span></div>
+</section>
+
+<section id="ritual">
+  <div class="wrap">
+    <div class="head rv"><span class="lbl">03 / The process</span><h2 data-scramble>Three steps.</h2></div>
+    <div class="ritual">
+      <div class="step rv"><div class="rn">01</div><h3>A call</h3><p>Thirty minutes, free. You tell me what eats your week.</p></div>
+      <div class="step rv"><div class="rn">02</div><h3>A price</h3><p>One fixed number, in writing. No hourly meter.</p></div>
+      <div class="step rv"><div class="rn">03</div><h3>The build</h3><p>I build it, set it up, and hand it over. It's yours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="call">
+  <div class="wrap">
+    <div class="box frame rv">
+      <span class="lbl">04 / Contact</span>
+      <h2 data-scramble>Speak.</h2>
+      <p>The call is free. Worst case, you leave with a plan.</p>
+      <a class="btn" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call <i>→</i></a>
+      <a class="mail" href="mailto:tyler.jaron10@gmail.com">tyler.jaron10@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 SlopSoftware</span><nav><a href="https://x.com/slopsoftware">X</a><a href="https://www.youtube.com/@slopsoftware">YouTube</a><a href="https://www.tiktok.com/@slopsoftware">TikTok</a><a href="https://instagram.com/slopsoftware">Instagram</a><a href="./slopsoftware/">Games</a></nav></div></footer>
+
+<script>
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GLYPHS = '▓▒░/\\|◇◆✦#*+=<>01';
+// headings "decrypt" the first time they scroll into view
+function scramble(el){
+  const nodes = []; (function walk(n){ for (const c of n.childNodes) c.nodeType === 3 ? nodes.push([c, c.textContent]) : walk(c); })(el);
+  const t0 = performance.now(), dur = 900;
+  (function f(now){
+    const k = Math.min(1, (now - t0) / dur);
+    for (const [n, txt] of nodes) {
+      const keep = Math.floor(txt.length * k);
+      n.textContent = txt.slice(0, keep) + [...txt.slice(keep)].map(ch => ch === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0]).join('');
+    }
+    if (k < 1) requestAnimationFrame(f);
+  })(t0);
+}
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; el.classList.add('in');
+  if (!RM) el.querySelectorAll('[data-scramble]').forEach(scramble);
+  if (!RM && el.hasAttribute('data-scramble')) scramble(el);
+  io.unobserve(el);
+}), {threshold: .2});
+document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 5) * 70 + 'ms'; io.observe(el); });
+if (!RM) scramble(document.querySelector('h1'));
+})();
+</script>
+</body>
+</html>
