@@ -70,22 +70,34 @@ h1 .ln{display:block}
 .ticker div{display:inline-block;font:700 13px var(--disp);letter-spacing:.4em}
 .ticker span{color:var(--dim);margin:0 22px}
 
-/* 2. signs: one at a time, words light up */
-#signs{height:560vh}
-.sg-top{position:absolute;left:0;right:0;top:96px}
-.sg-top .wrap{display:flex;justify-content:space-between;align-items:center;max-width:none}
-.sg-count{font:700 13px var(--disp);letter-spacing:.2em}
-.sg-track{position:absolute;left:28px;right:28px;bottom:40px;height:1px;background:var(--line)}
-.sg-track i{position:absolute;inset:0;background:var(--w);transform-origin:0 50%;transform:scaleX(0)}
-.sign{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:0 28px;opacity:0}
-.sign .n{display:block;margin-bottom:28px}
-.sign p{font:700 clamp(26px,4.6vw,68px)/1.12 var(--disp);text-transform:uppercase;letter-spacing:-.015em;margin:0 auto;max-width:14em}
-.w{opacity:.12;transition:opacity .25s linear}
-.w.on{opacity:1}
 
-/* verdict */
-.verdict{padding:22vh 0}
-.verdict p{font:700 clamp(24px,3.6vw,52px)/1.18 var(--disp);text-transform:uppercase;margin:16px 0 0;max-width:18em}
+
+/* 2. CRT terminal: scroll types it */
+#term{height:620vh}
+#term .stage{display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 45%,#111 0%,#050505 70%)}
+.crt-wrap{position:relative;width:min(900px,92vw,calc((100vh - 150px) * 1.18));margin-top:40px;transform-origin:50% 38%;will-change:transform}
+.crt{position:relative;padding:3.2% 3.2% 5.5%;border-radius:28px;background:linear-gradient(160deg,#2a2a2a,#101010 55%,#1b1b1b);
+  box-shadow:0 60px 140px -40px rgba(0,0,0,.9),inset 0 2px 0 rgba(255,255,255,.08),inset 0 -6px 20px rgba(0,0,0,.6)}
+.screen{position:relative;aspect-ratio:4/3;container-type:inline-size;border-radius:18px/22px;overflow:hidden;background:radial-gradient(120% 100% at 50% 45%,#0f1712 0%,#060907 70%,#020302 100%);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.9),inset 0 0 6px rgba(200,255,220,.15),0 0 60px rgba(180,255,210,.06)}
+#tty{position:absolute;inset:5% 5.5%;margin:0;font:400 2.02cqw/1.45 var(--mono);color:#d6f5df;white-space:pre-wrap;
+  text-shadow:0 0 6px rgba(160,255,190,.55),0 0 1px #fff;animation:flick 3.5s infinite}
+#tty b{color:#fff;font-weight:500}#tty u{text-decoration:none;color:#6f8f78}
+#tty .cur{display:inline-block;width:.6em;height:1.05em;background:#d6f5df;vertical-align:-.15em;animation:blink 1s steps(2) infinite;box-shadow:0 0 8px rgba(160,255,190,.7)}
+@keyframes blink{50%{opacity:0}}
+@keyframes flick{0%,100%{opacity:1}47%{opacity:.96}48%{opacity:.88}49%{opacity:1}}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 50% at 30% 15%,rgba(255,255,255,.07),transparent 60%)}
+.bezel-lbl{position:absolute;left:50%;bottom:1.6%;transform:translateX(-50%);font:700 10px var(--disp);letter-spacing:.4em;color:#555;display:flex;gap:12px;align-items:center}
+.bezel-lbl i{width:7px;height:7px;border-radius:50%;background:#9bff9b;box-shadow:0 0 10px #6f6}
+.neck{width:18%;height:34px;margin:0 auto;background:linear-gradient(#151515,#0c0c0c)}
+.foot{width:46%;height:16px;margin:0 auto;border-radius:8px 8px 3px 3px;background:linear-gradient(#1d1d1d,#0c0c0c)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tm-hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%)}
+#flash{position:absolute;inset:0;background:#d6f5df;opacity:0;pointer-events:none}
+/* scroll-speed chroma (Y2K glitch) */
+.chroma{text-shadow:calc(var(--v,0)*1px) 0 rgba(255,40,90,calc(var(--va,0)*.8)),calc(var(--v,0)*-1px) 0 rgba(40,200,255,calc(var(--va,0)*.8))}
+.chroma .chrome{text-shadow:none}
 
 /* 3. machine: horizontal ride */
 #machine{height:440vh}
@@ -143,8 +155,10 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none}fo
 @media (max-width:900px){
   header nav{display:none}
   #hud{display:none}
-  .sg-top{top:80px}
-  .rt-head{grid-template-columns:1fr;gap:12px}
+    .rt-head{grid-template-columns:1fr;gap:12px}
+  .screen{aspect-ratio:3/4}
+  #tty{font-size:3.05cqw}
+  .crt-wrap{width:min(92vw,calc((100vh - 170px) * .7))}
   .ritual{grid-template-columns:1fr}
   #hero .copy{top:auto;bottom:9vh;transform:none}
   .sigil{top:34%}
@@ -155,7 +169,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none}fo
 <body>
 <div id="bar"></div>
 <div id="cur" aria-hidden="true"></div>
-<header><div class="wrap"><a class="brand" href="#top">SLOPSOFTWARE</a><nav><a href="#signs">Signs</a><a href="#machine">Machine</a><a href="#ritual">Process</a><a href="#call">Contact</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="#top">SLOPSOFTWARE</a><nav><a href="#term">Diagnose</a><a href="#machine">Machine</a><a href="#ritual">Process</a><a href="#call">Contact</a></nav></div></header>
 <div id="hud" aria-hidden="true">SCROLL <b id="pct">000</b></div>
 
 <main id="top">
@@ -173,9 +187,9 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none}fo
     <div class="copy">
       <div class="wrap">
         <div class="meta" data-a><span class="lbl">SlopSoftware</span><span class="lbl">Est. 2026</span><span class="lbl">Michigan, USA</span></div>
-        <h1><span class="ln" data-a>You are doing</span><span class="ln" data-a>work <span class="chrome">a machine</span></span><span class="ln" data-a>should do.</span></h1>
+        <h1 class="chroma"><span class="ln" data-a>You are doing</span><span class="ln" data-a>work <span class="chrome">a machine</span></span><span class="ln" data-a>should do.</span></h1>
         <p class="lead" data-a>I build the machine. AI assistants, automations and tools, built for your business, owned by you.</p>
-        <div class="ctas" data-a><a class="btn" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call <i>→</i></a><a class="btn ghost" href="#signs">Read the signs</a></div>
+        <div class="ctas" data-a><a class="btn" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call <i>→</i></a><a class="btn ghost" href="#term">Run the diagnostic</a></div>
       </div>
     </div>
     <span class="lbl cue" id="cue">Scroll ↓</span>
@@ -185,25 +199,29 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none}fo
 
 <div class="ticker" aria-hidden="true"><div id="tick">AUTOMATE<span>✦</span>ASSIST<span>✦</span>ANSWER<span>✦</span>QUOTE<span>✦</span>REMEMBER<span>✦</span>FOLLOW UP<span>✦</span>BUILD<span>✦</span>AUTOMATE<span>✦</span>ASSIST<span>✦</span>ANSWER<span>✦</span>QUOTE<span>✦</span>REMEMBER<span>✦</span>FOLLOW UP<span>✦</span>BUILD<span>✦</span>AUTOMATE<span>✦</span>ASSIST<span>✦</span>ANSWER<span>✦</span>QUOTE<span>✦</span>REMEMBER<span>✦</span>FOLLOW UP<span>✦</span>BUILD<span>✦</span></div></div>
 
-<!-- 2 -->
-<section class="pin" id="signs" aria-label="The signs">
+<!-- 2: the terminal -->
+<section class="pin" id="term" aria-label="Diagnostic">
   <div class="stage">
-    <div class="sg-top"><div class="wrap"><span class="lbl">01 / The signs — you already know</span><span class="sg-count" id="sgc">01 / 05</span></div></div>
-    <div class="sign"><span class="lbl n">Sign.01</span><p data-words>You answer the same questions every single day.</p></div>
-    <div class="sign"><span class="lbl n">Sign.02</span><p data-words>New leads wait hours for a reply. Some never get one.</p></div>
-    <div class="sign"><span class="lbl n">Sign.03</span><p data-words>Someone copies data from one app into another.</p></div>
-    <div class="sign"><span class="lbl n">Sign.04</span><p data-words>Quotes and follow-ups take days, not minutes.</p></div>
-    <div class="sign"><span class="lbl n">Sign.05</span><p data-words>You've said "we should automate that" more than once.</p></div>
-    <div class="sg-track"><i id="sgt"></i></div>
+    <div class="crt-wrap" id="crtw">
+      <div class="crt" id="crt">
+        <div class="screen" id="scr">
+          <pre id="tty" aria-hidden="true"></pre>
+          <div class="sr">SLOPSOFTWARE diagnostic. Sign 1: you answer the same questions every single day. Sign 2: new leads wait hours for a reply; some never get one. Sign 3: someone copies data from one app into another. Sign 4: quotes and follow-ups take days, not minutes. Sign 5: you've said "we should automate that" more than once. Verdict: if one of these is true, you're already paying for it, in time, money, or customers.</div>
+          <div class="scan"></div><div class="glare"></div>
+        </div>
+        <div class="bezel-lbl">SLOP·SYS <i></i></div>
+      </div>
+      <div class="neck"></div><div class="foot"></div>
+    </div>
+    <div class="tm-hint lbl" id="thint">Scroll to type ↓</div>
+    <div id="flash"></div>
   </div>
 </section>
-
-<section class="verdict" id="verdict"><div class="wrap"><span class="lbl">Verdict</span><p data-words>If one of these is true, you're already paying for it. In time, money, or customers.</p></div></section>
 
 <!-- 3 -->
 <section class="pin" id="machine" aria-label="What I build">
   <div class="stage">
-    <div class="mx-head"><div><span class="lbl">02 / The machine</span><h2>What I build.</h2></div><span class="lbl" id="mxc">→ 01 / 05</span></div>
+    <div class="mx-head"><div><span class="lbl">02 / The machine</span><h2 class="chroma">What I build.</h2></div><span class="lbl" id="mxc">→ 01 / 05</span></div>
     <div class="track" id="track">
       <article class="card"><span class="lbl">M.01</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="4"/><path d="M20 2v8M20 30v8M2 20h8M30 20h8"/></svg><h3>AI assistants</h3><p>Answers customers, takes messages and books appointments, day or night.</p><span class="big">01</span></article>
       <article class="card"><span class="lbl">M.02</span><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 12h20l-6-6M34 28H14l6 6"/><circle cx="32" cy="12" r="3"/><circle cx="8" cy="28" r="3"/></svg><h3>Automations</h3><p>Your apps talk to each other. Nobody copies and pastes again.</p><span class="big">02</span></article>
@@ -217,7 +235,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none}fo
 
 <!-- 4 -->
 <section class="pin" id="statement">
-  <div class="stage"><div data-a id="stm"><p data-words>Most businesses won't do this for years. That is the advantage.</p><span class="lbl">— Tyler, founder</span></div></div>
+  <div class="stage"><div data-a id="stm"><p class="chroma" data-words>Most businesses won't do this for years. That is the advantage.</p><span class="lbl">— Tyler, founder</span></div></div>
 </section>
 
 <!-- 5 -->
@@ -238,7 +256,7 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap}footer a{text-decoration:none}fo
   <div class="stage">
     <div>
       <div class="mini-orb" data-a id="mo"></div>
-      <h2 class="speak" data-a id="speak">Speak.</h2>
+      <h2 class="speak chroma" data-a id="speak">Speak.</h2>
       <div class="final-cta" data-a id="fc"><p>The call is free. Worst case, you leave with a plan.</p><a class="btn" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call <i>→</i></a><a class="mail" href="mailto:tyler.jaron10@gmail.com">tyler.jaron10@gmail.com</a></div>
     </div>
   </div>
@@ -269,8 +287,33 @@ function pass(el){ const r = el.getBoundingClientRect(); return cl((innerHeight 
 
 const hero = $('#hero'), sigil = $('#sigil'), orb = $('#orb'), r1 = $('#r1'), r2 = $('#r2'), r3 = $('#r3'), veil = $('#veil'), cue = $('#cue');
 const lines = $$('#hero h1 .ln'), lead = $('#hero .lead'), ctas = $('#hero .ctas'), meta = $('#hero .meta');
-const signsEl = $('#signs'), signs = $$('.sign'), sgc = $('#sgc'), sgt = $('#sgt');
-const verdictP = $('#verdict p');
+const term = $('#term'), crtw = $('#crtw'), tty = $('#tty'), thint = $('#thint'), flash = $('#flash');
+const root = document.documentElement;
+// the terminal script: [text, style]  (b = bright, u = dim)
+const TTY = [
+  ['SLOPSOFTWARE TERMINAL v2.6  (c) 2026\n', 'u'],
+  ['> ', ''], ['run diagnostic --on your-business\n\n', 'b'],
+  ['  scanning operations ', 'u'], ['..........', ''], [' done\n\n', 'b'],
+  ['  SIGN.01  ', 'u'], ['you answer the same questions every single day\n', ''],
+  ['  SIGN.02  ', 'u'], ['new leads wait hours for a reply. some never get one\n', ''],
+  ['  SIGN.03  ', 'u'], ['someone copies data from one app into another\n', ''],
+  ['  SIGN.04  ', 'u'], ['quotes and follow-ups take days, not minutes\n', ''],
+  ['  SIGN.05  ', 'u'], ['you\'ve said "we should automate that" more than once\n\n', ''],
+  ['> ', ''], ['verdict\n', 'b'],
+  ['  if one of these is true, you\'re already paying for it.\n  in time, money, or customers.\n\n', 'b'],
+  ['> ', ''], ['install machine.exe\n', 'b'],
+  ['  [', 'u'], ['████████████████████', 'b'], ['] 100%\n', 'u'],
+  ['  entering the machine', 'b'],
+];
+const TOTAL = TTY.reduce((n, [t]) => n + t.length, 0);
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+let lastTyped = -1;
+function typeTo(n){
+  if (n === lastTyped) return; lastTyped = n;
+  let out = '', left = n;
+  for (const [t, st] of TTY) { if (left <= 0) break; const part = esc(t.slice(0, left)); left -= t.length; out += st ? `<${st}>${part}</${st}>` : part; }
+  tty.innerHTML = out + '<span class="cur"></span>';
+}
 const mach = $('#machine'), track = $('#track'), mxc = $('#mxc');
 const stmSec = $('#statement'), stm = $('#stm'), stmP = $('#stm p');
 const rit = $('#rit'), rl = $('#rl'), steps = $$('.step');
@@ -283,7 +326,7 @@ function frame(now){
   const y = scrollY; vel = lerp(vel, y - lastY, .2); lastY = y;
   const docP = cl(y / (document.documentElement.scrollHeight - innerHeight));
   bar.style.transform = `scaleX(${docP})`; pct.textContent = String(Math.round(docP * 100)).padStart(3, '0');
-  spin += .12 + Math.abs(vel) * .08;
+  spin += .12 + Math.abs(vel) * .22;
 
   // 1 — HERO: copy drifts apart, the sigil flies to centre and we zoom through the orb
   const hp = prog(hero), out = seg(hp, 0, .32);
@@ -302,29 +345,27 @@ function frame(now){
   tickX -= .6 + Math.abs(vel) * .5; const tw = tick.scrollWidth / 3; if (-tickX > tw) tickX += tw;
   tick.style.transform = `translate3d(${tickX}px,0,0) skewX(${RM ? 0 : cl(-vel * .4, -14, 14)}deg)`;
 
-  // 2 — SIGNS: one at a time, words light up as you scroll
-  const sp = prog(signsEl), n = signs.length;
-  signs.forEach((s, i) => {
-    const a = i / n, b = (i + 1) / n, lp = seg(sp, a, b);
-    let v = cl(Math.min(lp / .14, (1 - lp) / .14));
-    if (i === 0) v = cl((1 - lp) / .14);
-    if (i === n - 1 && sp >= 1) v = 1;
-    s.style.opacity = v;
-    s.style.transform = `translate3d(0,calc(-50% + ${(lp - .5) * -60}px),0) scale(${.92 + .08 * cl(lp * 4)})`;
-    fillWords(s.querySelector('p'), i === 0 ? seg(lp, -.3, .45) : seg(lp, .08, .6));
-  });
-  sgc.textContent = `0${Math.min(n, Math.floor(sp * n) + 1)} / 0${n}`; sgt.style.transform = `scaleX(${sp})`;
+  // 2 — TERMINAL: the monitor rises out of the dark, your scroll types, then we dive into the screen
+  const tp2 = prog(term);
+  const rise = ease(seg(tp2, 0, .1)), dive = easeIn(seg(tp2, .84, 1));
+  typeTo(Math.round(seg(tp2, .08, .8) * TOTAL));
+  const jolt = cl(vel * .04, -1.5, 1.5);                     // the monitor shudders with scroll speed
+  crtw.style.transform = `translate3d(0,${(1 - rise) * 120 + jolt * 6}px,0) scale(${(.82 + .18 * rise) * (1 + dive * 9)}) rotateX(${jolt * 2}deg)`;
+  crtw.style.opacity = seg(tp2, 0, .06);
+  thint.style.opacity = seg(tp2, .02, .08) * (1 - seg(tp2, .2, .26));
+  flash.style.opacity = seg(tp2, .9, .97) * (1 - seg(tp2, .985, 1)) * .95;
 
-  fillWords(verdictP, seg(pass(verdictP), .15, .55));
+  // scroll-speed glitch on the big type
+  root.style.setProperty('--v', cl(vel * .18, -9, 9).toFixed(2)); root.style.setProperty('--va', cl(Math.abs(vel) * .08).toFixed(2));
 
   // 3 — MACHINE: vertical scroll drives a sideways ride
   const mp = prog(mach), dist = track.scrollWidth - innerWidth + 56;
-  track.style.transform = `translate3d(${-mp * dist}px,0,0)`;
+  track.style.transform = `translate3d(${-mp * dist}px,0,0) skewX(${cl(-vel * .06, -8, 8)}deg)`;
   mxc.textContent = `→ 0${Math.min(5, Math.floor(mp * 5.6) + 1)} / 05`;
 
   // 4 — STATEMENT: falls in from huge, words fill
   const tp = prog(stmSec);
-  stm.style.transform = `scale(${lerp(mobile() ? 1.6 : 2.6, 1, ease(seg(tp, 0, .45)))})`; stm.style.opacity = seg(tp, 0, .1) * (1 - seg(tp, .92, 1));
+  stm.style.transform = `scale(${lerp(mobile() ? 1.6 : 2.6, 1, ease(seg(tp, 0, .45)))}) scaleY(${1 + cl(Math.abs(vel) * .004, 0, .18)})`; stm.style.opacity = seg(tp, 0, .1) * (1 - seg(tp, .92, 1));
   fillWords(stmP, seg(tp, .2, .75));
 
   // 5 — PROCESS: line draws, steps rise in sequence
@@ -345,7 +386,7 @@ requestAnimationFrame(frame);
 // buttery inertia scroll (Lenis), anchors included
 addEventListener('load', () => {
   if (!window.Lenis) return;
-  const lenis = new Lenis({lerp: .085, smoothWheel: true});
+  const lenis = new Lenis({lerp: .07, wheelMultiplier: 1.15, smoothWheel: true, touchMultiplier: 1.4});
   (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length > 1) { e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : id, {duration: 1.6}); } }));
 });
