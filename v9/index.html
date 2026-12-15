@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLOPSOFTWARE — you are doing work a machine should do</title>
+<meta name="description" content="I build AI assistants, automations and tools for businesses. Free call, fixed price, yours forever.">
+<meta property="og:title" content="You are doing work a machine should do.">
+<meta property="og:description" content="Run the diagnostic. See what manual work costs you. Then I build the machine.">
+<meta property="og:image" content="https://tnler.github.io/og.png">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050505'/%3E%3Cpath d='M14 20l14 12-14 12' stroke='%23eee' stroke-width='5' fill='none'/%3E%3Crect x='32' y='40' width='18' height='5' fill='%23eee'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--k:#050505;--w:#e9e9e9;--mid:#a7a7a7;--dim:#5f5f5f;--line:rgba(233,233,233,.14);
+  --disp:"Syncopate",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--pad:clamp(10px,1.4vw,18px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--k)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;color:var(--w);font:400 15px/1.65 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+::selection{background:var(--w);color:var(--k)}
+:focus-visible{outline:1px solid var(--w);outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* console chrome */
+.frame{position:fixed;inset:var(--pad);border:1px solid var(--line);pointer-events:none;z-index:40}
+.bar{position:fixed;left:var(--pad);right:var(--pad);z-index:41;display:flex;align-items:center;gap:22px;padding:0 14px;height:30px;
+  font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);background:var(--k);border:1px solid var(--line)}
+.bar.top{top:var(--pad)}.bar.bot{bottom:var(--pad)}
+.bar .sp{flex:1}
+.bar a{text-decoration:none}.bar a:hover{color:var(--w)}
+.bar b{color:var(--w);font-weight:500}
+.inv{background:var(--w);color:var(--k)!important;padding:2px 8px}
+.bar .inv:hover{background:transparent;color:var(--w)!important;outline:1px solid var(--w)}
+#vel{letter-spacing:0;color:var(--w);min-width:5ch;display:inline-block}
+
+/* the log */
+main{position:relative;z-index:1;padding:calc(var(--pad) + 30px) calc(var(--pad) + 1px)}
+.log{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+.blk{padding:16vh 0 4vh}
+.cmd{font:500 14px var(--mono);color:var(--mid);min-height:1.65em;margin:0 0 26px}
+.cmd .p{color:var(--w)}
+.cmd .c{display:inline-block;width:.6em;height:1.1em;background:var(--w);vertical-align:-.18em;margin-left:2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.out>*{opacity:0;transform:translate3d(0,10px,0);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.out.on>*{opacity:1;transform:none}
+.dim{color:var(--dim)}.mid{color:var(--mid)}
+.ttl{font:700 clamp(30px,5.2vw,74px)/1.02 var(--disp);text-transform:uppercase;letter-spacing:-.02em;margin:0}
+.h{font:700 clamp(22px,3vw,40px)/1.1 var(--disp);text-transform:uppercase;letter-spacing:-.01em;margin:0 0 10px}
+.chroma{text-shadow:calc(var(--v,0)*1px) 0 rgba(255,40,90,calc(var(--va,0)*.85)),calc(var(--v,0)*-1px) 0 rgba(40,210,255,calc(var(--va,0)*.85))}
+
+.act{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:500 13px var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  padding:13px 18px;border:1px solid var(--w);transition:background .2s,color .2s}
+.act:hover,.act.fill{background:var(--w);color:var(--k)}
+.act.fill:hover{background:transparent;color:var(--w)}
+.act kbd{font:inherit;opacity:.55}
+
+/* boot + hero */
+.boot{font-size:12.5px;line-height:1.55;color:var(--dim);margin:0 0 4vh;white-space:pre-wrap;min-height:9.5em}
+.boot .ok{color:var(--w)}
+.hero{min-height:calc(100vh - 2*var(--pad) - 60px);display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;padding:6vh 0}
+.hero .lead{color:var(--mid);max-width:34em;margin:26px 0 30px;font-size:clamp(14px,1.2vw,16px)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+#donut{margin:0;font:500 clamp(7px,1vw,14px)/1.05 var(--mono);color:var(--w);white-space:pre;text-align:center;justify-self:center;letter-spacing:.06em;user-select:none}
+
+/* diagnostic */
+.diag{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:rgba(5,5,5,.86)}
+.pane{padding:26px 26px 28px}
+.pane+.pane{border-left:1px solid var(--line)}
+.pane h3{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mid);margin:0 0 18px;display:flex;justify-content:space-between}
+.chk{display:flex;gap:14px;width:100%;text-align:left;padding:11px 0;border-bottom:1px dashed var(--line);color:var(--mid);transition:color .2s}
+.chk:last-child{border-bottom:0}
+.chk:hover,.chk[aria-pressed=true]{color:var(--w)}
+.chk .bx{flex:0 0 auto;color:var(--w)}
+.q{margin:0 0 20px}.q p{margin:0 0 10px;color:var(--mid);font-size:13.5px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:7px 12px;border:1px solid var(--line);font-size:13px;color:var(--mid);transition:all .15s}
+.opt:hover{border-color:var(--w);color:var(--w)}
+.opt[aria-pressed=true]{background:var(--w);color:var(--k);border-color:var(--w)}
+.result{grid-column:1/-1;border-top:1px solid var(--line);padding:26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end}
+.result .lbl{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+#cost{font:700 clamp(36px,6vw,84px)/1 var(--disp);letter-spacing:-.02em;margin:10px 0 8px;font-variant-numeric:tabular-nums}
+#meter{font-size:13px;color:var(--w);letter-spacing:.05em;white-space:nowrap;overflow:hidden}
+#status{font-size:13px;color:var(--mid);margin-top:8px}
+#status b{color:var(--w);font-weight:600}
+
+/* ls /machine */
+.ls{border-top:1px solid var(--line);background:rgba(5,5,5,.86)}
+.row{display:grid;grid-template-columns:110px 40px 1fr 26px;gap:18px;align-items:baseline;padding:18px 8px;border-bottom:1px solid var(--line);transition:background .25s,padding .3s}
+.row:hover{background:var(--w);color:var(--k);padding-left:18px}
+.row:hover .dim,.row:hover .mid{color:#333}
+.row .nm{font:700 clamp(15px,1.7vw,22px) var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.row .ds{grid-column:3/4;color:var(--mid);font-size:14px;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.row:hover .ds{max-height:60px;color:#333}
+.row .ar{text-align:right;transition:transform .3s}.row:hover .ar{transform:translateX(-6px)}
+
+/* echo: your scroll decrypts it */
+#echo{height:240vh;position:relative;z-index:1}
+#echo .stick{position:sticky;top:0;height:100vh;display:grid;place-items:center;text-align:center;padding:0 24px}
+#echo p{font:700 clamp(26px,4.4vw,64px)/1.12 var(--disp);text-transform:uppercase;letter-spacing:-.015em;margin:0 auto;max-width:15em}
+#echo .who{display:block;margin-top:30px;font-size:12px;letter-spacing:.2em;color:var(--mid)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.track{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;margin:6px 0 26px;letter-spacing:-.02em}
+.st .n{font:700 13px var(--mono);color:var(--mid);letter-spacing:.2em}
+.st h3{font:700 18px var(--disp);text-transform:uppercase;margin:12px 0 8px}
+.st p{margin:0;color:var(--mid);font-size:14px;max-width:24em}
+
+/* connect */
+.connect{min-height:80vh;display:grid;align-content:center;padding-bottom:12vh}
+.big-prompt{font:700 clamp(40px,9vw,140px)/.95 var(--disp);text-transform:uppercase;letter-spacing:-.03em;margin:0 0 30px;display:flex;align-items:center;gap:.2em}
+.big-prompt .c{width:.5em;height:.82em;background:var(--w);animation:bl 1s steps(2) infinite}
+.connect .mail{display:inline-block;margin-left:18px;color:var(--mid);text-decoration:none;font-size:13px}
+.connect .mail:hover{color:var(--w)}
+.foot{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--dim);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:40px 0 70px}
+.foot a{text-decoration:none}.foot a:hover{color:var(--w)}
+
+@media (max-width:860px){
+  .hide-s{display:none}
+  .hero{grid-template-columns:1fr}
+  #donut{order:-1;font-size:6.5px}
+  .diag{grid-template-columns:1fr}
+  .pane+.pane{border-left:0;border-top:1px solid var(--line)}
+  .result{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr 26px}.row .pm,.row .sz{display:none}.row .ds{grid-column:1/2;max-height:none;margin-top:4px}
+  .steps{grid-template-columns:1fr}
+  .bar{gap:12px;padding:0 10px}
+}
+</style>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="frame" aria-hidden="true"></div>
+<div class="bar top">
+  <b>SLOPSOFTWARE</b><span class="hide-s">SESSION 0x7E9</span><span class="hide-s" id="clock">--:--:--</span>
+  <span class="sp"></span>
+  <a href="#diagnose" class="hide-s">/diagnose</a><a href="#machine" class="hide-s">/machine</a><a href="#process" class="hide-s">/process</a>
+  <a class="inv" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a call</a>
+</div>
+<div class="bar bot" aria-hidden="true">
+  <span>MODE <b>READ</b></span><span class="hide-s">LINK <b>OPEN</b></span><span>SCROLL <b id="pct">000</b>%</span>
+  <span class="sp"></span><span class="hide-s">SPEED</span><span id="vel">▁▁▁▁▁</span>
+</div>
+
+<main>
+<div class="log">
+  <section class="hero" id="top">
+    <div>
+      <pre class="boot" id="boot" aria-hidden="true"></pre>
+      <div class="cmd" data-cmd="cat manifesto.txt" data-auto></div>
+      <div class="out">
+        <h1 class="ttl chroma">You are doing work a machine should do.</h1>
+        <p class="lead">I build the machine: AI assistants, automations and tools, made for your business and owned by you. Free call. Fixed price. Then it runs.</p>
+        <div class="ctas"><a class="act fill" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call <kbd>↵</kbd></a><a class="act" href="#diagnose">Run diagnostic <kbd>↓</kbd></a></div>
+      </div>
+    </div>
+    <pre id="donut" aria-hidden="true"></pre>
+  </section>
+
+  <section class="blk" id="diagnose">
+    <div class="cmd" data-cmd="diagnose --interactive"></div>
+    <div class="out">
+      <h2 class="h chroma">Check what's true.</h2>
+      <p class="mid" style="margin:0 0 28px">Tick anything that sounds like your business. Be honest, nobody's watching.</p>
+      <div class="diag">
+        <div class="pane">
+          <h3><span>Signs</span><span id="sc">0 / 5</span></h3>
+          <button class="chk" aria-pressed="false"><span class="bx">[ ]</span><span>We answer the same questions every single day.</span></button>
+          <button class="chk" aria-pressed="false"><span class="bx">[ ]</span><span>New leads wait hours for a reply. Some never get one.</span></button>
+          <button class="chk" aria-pressed="false"><span class="bx">[ ]</span><span>Someone copies data from one app into another.</span></button>
+          <button class="chk" aria-pressed="false"><span class="bx">[ ]</span><span>Quotes and follow-ups take days, not minutes.</span></button>
+          <button class="chk" aria-pressed="false"><span class="bx">[ ]</span><span>We've said "we should automate that" more than once.</span></button>
+        </div>
+        <div class="pane">
+          <h3><span>Your numbers</span><span>estimate</span></h3>
+          <div class="q"><p>Hours a week your team spends on repetitive work:</p>
+            <div class="opts" data-q="h"><button class="opt" aria-pressed="false" data-v="5">5</button><button class="opt" aria-pressed="true" data-v="10">10</button><button class="opt" aria-pressed="false" data-v="20">20</button><button class="opt" aria-pressed="false" data-v="40">40+</button></div></div>
+          <div class="q"><p>What an hour of that time costs you:</p>
+            <div class="opts" data-q="r"><button class="opt" aria-pressed="false" data-v="20">$20</button><button class="opt" aria-pressed="true" data-v="35">$35</button><button class="opt" aria-pressed="false" data-v="50">$50</button><button class="opt" aria-pressed="false" data-v="75">$75+</button></div></div>
+        </div>
+        <div class="result">
+          <div>
+            <span class="lbl">Spent on repetitive work, per year</span>
+            <div id="cost" class="chroma">$0</div>
+            <div id="meter">[░░░░░░░░░░░░░░░░░░░░░░░░]</div>
+            <div id="status">STATUS: <b>awaiting input</b></div>
+          </div>
+          <a class="act fill" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Get it back <kbd>↵</kbd></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="machine">
+    <div class="cmd" data-cmd="ls -l /machine"></div>
+    <div class="out">
+      <h2 class="h chroma">What I build.</h2>
+      <p class="mid" style="margin:0 0 28px">Hover a file.</p>
+      <div class="ls">
+        <div class="row"><span class="pm dim">-rwx 0755</span><span class="sz dim">01</span><span class="nm">assistants.ai</span><span class="ar">→</span><span class="ds">Answers customers, takes messages and books appointments, day or night.</span></div>
+        <div class="row"><span class="pm dim">-rwx 0755</span><span class="sz dim">02</span><span class="nm">automations.sh</span><span class="ar">→</span><span class="ds">Your apps talk to each other. Nobody copies and pastes again.</span></div>
+        <div class="row"><span class="pm dim">-rwx 0755</span><span class="sz dim">03</span><span class="nm">tools.app</span><span class="ar">→</span><span class="ds">Quoting, dashboards and trackers built for exactly how you work.</span></div>
+        <div class="row"><span class="pm dim">-rwx 0755</span><span class="sz dim">04</span><span class="nm">sites.web</span><span class="ar">→</span><span class="ds">Fast, clean and yours. Built and launched, not just designed.</span></div>
+        <div class="row"><span class="pm dim">-rwx 0777</span><span class="sz dim">05</span><span class="nm">anything.else</span><span class="ar">→</span><span class="ds">Got a strange idea? Those are my favorite.</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="echo">
+  <div class="stick"><div>
+    <div class="cmd" style="margin-bottom:34px"><span class="p">&gt;</span> echo $ADVANTAGE</div>
+    <p id="ech" class="chroma">Most businesses won't do this for years. That is the advantage.</p>
+    <span class="who">— TYLER, FOUNDER</span>
+  </div></div>
+</section>
+
+<div class="log">
+  <section class="blk" id="process">
+    <div class="cmd" data-cmd="cat process.md"></div>
+    <div class="out">
+      <h2 class="h chroma">Three steps.</h2>
+      <p class="track" id="ptrack" aria-hidden="true"></p>
+      <div class="steps">
+        <div class="st"><span class="n">[01]</span><h3>A call</h3><p>Thirty minutes, free. You tell me what eats your week.</p></div>
+        <div class="st"><span class="n">[02]</span><h3>A price</h3><p>One fixed number, in writing. No hourly meter.</p></div>
+        <div class="st"><span class="n">[03]</span><h3>The build</h3><p>I build it, set it up, and hand it over. It's yours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk connect" id="call">
+    <div class="cmd" data-cmd="connect --to tyler"></div>
+    <div class="out">
+      <p class="dim" style="margin:0 0 10px">connection open. awaiting your input.</p>
+      <h2 class="big-prompt chroma">Speak<span class="c"></span></h2>
+      <div><a class="act fill" href="https://cal.com/slopsoftware" target="_blank" rel="noopener">Book a free call <kbd>↵</kbd></a></div>
+      <div class="foot"><span>© 2026 SlopSoftware · Michigan</span><a href="https://x.com/slopsoftware">X</a><a href="https://www.youtube.com/@slopsoftware">YouTube</a><a href="https://www.tiktok.com/@slopsoftware">TikTok</a><a href="https://instagram.com/slopsoftware">Instagram</a><a href="./slopsoftware/">Games</a></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<script>
+(() => {
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, lerp = (a, b, t) => a + (b - a) * t;
+const root = document.documentElement;
+let vel = 0, lastY = scrollY;
+
+/* boot */
+const BOOT = ['SLOP/OS 2.6.0  (c) 2026 SlopSoftware, Michigan', 'memory check ............ <span class="ok">OK</span>', 'loading models ........... <span class="ok">OK</span>', 'mounting /machine ........ <span class="ok">OK</span>', 'link ..................... <span class="ok">OPEN</span>', ''];
+const boot = $('#boot');
+(async () => {
+  for (const l of BOOT) { boot.innerHTML += l + '\n'; await new Promise(r => setTimeout(r, RM ? 0 : 140)); }
+  runCmd($('[data-auto]'));
+})();
+
+/* commands type themselves when they scroll in */
+function runCmd(el){
+  if (el._done) return; el._done = true;
+  const txt = el.dataset.cmd, out = el.nextElementSibling;
+  el.innerHTML = '<span class="p">&gt;</span> <span class="t"></span><span class="c"></span>';
+  const t = el.querySelector('.t'); let i = 0;
+  (function step(){
+    t.textContent = txt.slice(0, ++i);
+    if (i < txt.length) setTimeout(step, RM ? 0 : 28 + Math.random() * 40);
+    else setTimeout(() => { el.querySelector('.c').remove(); if (out) { [...out.children].forEach((c, k) => c.style.transitionDelay = k * 110 + 'ms'); out.classList.add('on'); } }, 220);
+  })();
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { runCmd(e.target); io.unobserve(e.target); } }), {threshold: .9, rootMargin: '0px 0px -12% 0px'});
+$$('.cmd[data-cmd]:not([data-auto])').forEach(c => io.observe(c));
+
+/* the sky object: the sun by day, tonight's real moon by night */
+const dn = $('#donut');
+let skyT = 0, forced = null;
+const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+const vnoise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g);
+  return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v; };
+const fbm = (x, y) => vnoise(x, y) * .55 + vnoise(x * 2.1, y * 2.1) * .3 + vnoise(x * 4.3, y * 4.3) * .15;
+function moonPhase(d = new Date()){ const ref = Date.UTC(2000, 0, 6, 18, 14), syn = 29.530588853; return (((d - ref) / 864e5) % syn + syn) % syn / syn; }
+function isDay(){ if (forced) return forced === 'sun'; const h = new Date().getHours(); return h >= 6 && h < 19; }
+dn.style.cursor = 'pointer'; dn.title = 'click me';
+dn.addEventListener('click', () => { forced = isDay() ? 'moon' : 'sun'; });
+function sky(){
+  const W = 60, H = 30, R = 11, t = skyT, day = isDay(), rows = [];
+  const RAMP = ' .:-=+*#%@', MOON = ' .:-=+*#%@';
+  const ph = moonPhase(), th = ph * Math.PI * 2, Lx = Math.sin(th), Lz = -Math.cos(th);
+  for (let y = 0; y < H; y++) {
+    let line = '';
+    for (let x = 0; x < W; x++) {
+      const nx = (x - W / 2 + .5) / (R * 2), ny = (y - H / 2 + .5) / R, d2 = nx * nx + ny * ny;
+      if (day) {
+        if (d2 < 1) {                                     // the disc: limb darkening + slow boiling granules
+          const z = Math.sqrt(1 - d2), g = fbm(nx * 5 + t * .35, ny * 5 - t * .25);
+          const v = .25 + .55 * z + .35 * (g - .5);
+          line += RAMP[Math.max(1, Math.min(9, Math.round(v * 9)))];
+        } else {                                          // corona + 12 slow rays that breathe
+          const r = Math.sqrt(d2), a = Math.atan2(ny, nx), ray = Math.pow(.5 + .5 * Math.cos(a * 12 + t * .4), 60);
+          const reach = 1.3 + .5 * (.75 + .25 * Math.sin(t * 1.1 + a * 5));
+          if (r < 1.12) line += r < 1.06 ? '*' : ':';
+          else if (r > 1.22 && r < reach && ray > .6) { const q = ((a + Math.PI) / Math.PI * 4 + .5 | 0) % 4; line += '-\\|/'[q]; }
+          else line += (hash(x, y + (t * 2 | 0)) > .992 && r < 2.6) ? '·' : ' ';
+        }
+      } else {
+        if (d2 < 1) {                                     // lit by tonight's phase, craters slowly turning
+          const z = Math.sqrt(1 - d2), lon = Math.atan2(nx, z) + t * .05;
+          const lit = Math.max(0, nx * Lx + z * Lz), tex = fbm(lon * 3 + 9, ny * 3.2), crater = vnoise(lon * 7, ny * 7) > .72 ? .55 : 1;
+          let v = Math.min(1, Math.pow(lit, .55) * (.8 + .5 * tex) * crater * 1.1);
+          if (v < .08) v = (hash(x, y) > .82) ? .12 : 0;    // faint earthshine keeps the silhouette
+          line += MOON[Math.max(0, Math.min(9, Math.round(v * 9)))];
+        } else line += (hash(x * 3.1, y * 7.7) > .985 && Math.sin(t * 2 + x * y) > -.2) ? (hash(x, y) > .5 ? '·' : '.') : ' ';
+      }
+    }
+    rows.push(line);
+  }
+  const now = new Date(), hh = now.toTimeString().slice(0, 5);
+  const label = day ? `☼  SUN · ${hh} LOCAL` : `☾  MOON · ${Math.round((1 - Math.cos(th)) * 50)}% LIT · ${ph < .5 ? 'WAXING' : 'WANING'}`;
+  dn.textContent = rows.join('\n') + '\n\n' + label.padStart((W + label.length) / 2 | 0);
+}
+
+/* the living character field */
+const cv = $('#field'), cx = cv.getContext('2d');
+const G = '01:.·-+*/\\<>=[]{}#ABCDEFX░▒';
+let cw, ch, cols, rows, heat, dpr;
+function sizeField(){
+  dpr = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  cw = 14 * dpr; ch = 22 * dpr; cols = Math.ceil(cv.width / cw); rows = Math.ceil(cv.height / ch);
+  heat = new Float32Array(cols * rows);
+  cx.font = `${11 * dpr}px "IBM Plex Mono", monospace`; cx.textBaseline = 'top';
+  cx.fillStyle = '#050505'; cx.fillRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < cols * rows; i++) paint(i, 0);
+}
+function paint(i, h){
+  const x = (i % cols) * cw, y = ((i / cols) | 0) * ch;
+  cx.fillStyle = '#050505'; cx.fillRect(x, y, cw, ch);
+  if (Math.random() < .55 - h * .3) return;
+  const g = 18 + h * 92 | 0; cx.fillStyle = `rgb(${g},${g},${g})`;
+  cx.fillText(G[(Math.random() * G.length) | 0], x + 2 * dpr, y + 4 * dpr);
+}
+sizeField(); addEventListener('resize', sizeField);
+let mx = -1e4, my = -1e4;
+addEventListener('pointermove', e => { mx = e.clientX * dpr; my = e.clientY * dpr; }, {passive: true});
+
+/* diagnostic */
+const chks = $$('.chk'), sc = $('#sc'), cost = $('#cost'), meter = $('#meter'), status = $('#status');
+let hours = 10, rate = 35, shown = 0, target = 0;
+chks.forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.querySelector('.bx').textContent = on ? '[x]' : '[ ]'; diag(); }));
+$$('.opts').forEach(g => g.addEventListener('click', e => { const o = e.target.closest('.opt'); if (!o) return;
+  g.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === o)); if (g.dataset.q === 'h') hours = +o.dataset.v; else rate = +o.dataset.v; diag(); }));
+function diag(){
+  const n = chks.filter(b => b.getAttribute('aria-pressed') === 'true').length;
+  sc.textContent = `${n} / 5`;
+  target = hours * rate * 52;
+  const bars = Math.round(cl(target / 156000) * 24);
+  meter.textContent = '[' + '█'.repeat(bars) + '░'.repeat(24 - bars) + ']';
+  status.innerHTML = 'STATUS: <b>' + (n === 0 ? 'awaiting input' : n < 2 ? `${n} sign detected · leaking` : n < 4 ? `${n} signs detected · leaking` : `${n} signs detected · critical`) + '</b>';
+}
+diag();
+
+/* echo + process */
+const echoSec = $('#echo'), ech = $('#ech'), ECH = ech.textContent, GL = '▓▒░/\\|◇◆#*+=<>01';
+const prog = el => { const r = el.getBoundingClientRect(); return cl(-r.top / (r.height - innerHeight)); };
+const ptrack = $('#ptrack');
+
+/* frame loop */
+const pct = $('#pct'), velEl = $('#vel'), clock = $('#clock'), SPARK = '▁▂▃▄▅▆▇█';
+let lastEcho = -1;
+function frame(){
+  const y = scrollY; vel = lerp(vel, y - lastY, .18); lastY = y;
+  const av = Math.abs(vel);
+  root.style.setProperty('--v', cl(vel * .2, -10, 10).toFixed(2)); root.style.setProperty('--va', cl(av * .09).toFixed(2));
+  pct.textContent = String(Math.round(cl(y / (root.scrollHeight - innerHeight)) * 100)).padStart(3, '0');
+  const lvl = cl(av / 40); velEl.textContent = Array.from({length: 5}, (_, i) => SPARK[cl(Math.round(lvl * 7 - i * .8), 0, 7)]).join('');
+
+  skyT += .012 + Math.min(av, 60) * .0015;
+  const dr = dn.getBoundingClientRect(); if (dr.bottom > 0 && dr.top < innerHeight) sky();
+
+  const churn = 18 + av * 14 | 0;
+  for (let k = 0; k < churn; k++) { const i = (Math.random() * cols * rows) | 0; heat[i] = Math.max(heat[i], av > 8 ? .35 : 0); paint(i, heat[i]); }
+  if (mx > -1e3) { const c0 = (mx / cw) | 0, r0 = (my / ch) | 0;
+    for (let k = 0; k < 6; k++) { const c = c0 + ((Math.random() * 9) | 0) - 4, r = r0 + ((Math.random() * 7) | 0) - 3;
+      if (c >= 0 && c < cols && r >= 0 && r < rows) { const i = r * cols + c; heat[i] = 1; paint(i, 1); } } }
+  for (let k = 0; k < 60; k++) { const i = (Math.random() * cols * rows) | 0; if (heat[i] > .02) { heat[i] *= .55; paint(i, heat[i]); } }
+
+  const ep = prog(echoSec), keep = Math.round(cl((ep - .12) / .6) * ECH.length);
+  if (keep !== lastEcho || (av > 1 && keep < ECH.length)) { lastEcho = keep;
+    ech.textContent = ECH.slice(0, keep) + [...ECH.slice(keep)].map(c => c === ' ' ? ' ' : GL[(Math.random() * GL.length) | 0]).join(''); }
+
+  const r = ptrack.getBoundingClientRect(), pp = cl((innerHeight * .9 - r.top) / (innerHeight * .5));
+  const W = Math.max(30, Math.floor(ptrack.clientWidth / 7.4)), f = Math.round(pp * W), marks = [0, W >> 1, W - 1];
+  let s = ''; for (let i = 0; i < W; i++) s += marks.includes(i) ? (i <= f ? '●' : '○') : (i < f ? '━' : '─');
+  ptrack.textContent = s;
+
+  shown = lerp(shown, target, .08); cost.textContent = '$' + Math.round(shown).toLocaleString('en-US');
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+setInterval(() => { clock.textContent = new Date().toTimeString().slice(0, 8); }, 1000);
+
+/* smooth, weighty scroll */
+addEventListener('load', () => {
+  if (!window.Lenis) return;
+  const lenis = new Lenis({lerp: .075, wheelMultiplier: 1.1, smoothWheel: true});
+  (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length > 1) { e.preventDefault(); lenis.scrollTo(id, {duration: 1.4, offset: -40}); } }));
+});
+})();
+</script>
+</body>
+</html>
