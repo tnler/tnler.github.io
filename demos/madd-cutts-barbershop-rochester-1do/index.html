@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madd Cutts Barbershop · Rochester</title>
+<meta name="description" content="Madd Cutts Barbershop: Walk out feeling like yourself, only better. A relaxed chair, a stylist who listens, and a look you will love.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6f2;--ink:#2a2220;--ac:#b4637a;--soft:#f1e7e0;--h:"Playfair Display",Georgia,serif;--b:"Inter",system-ui,sans-serif;--line:rgba(0,0,0,.1);--mute:rgba(0,0,0,.6)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--b);-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.demo{background:#111;color:#ddd;font:500 12.5px/1.4 var(--b);text-align:center;padding:8px 14px;letter-spacing:.02em}
+.demo b{color:#fff}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.logo{font:700 21px/1.1 var(--h);text-decoration:none;letter-spacing:-.01em}
+nav{margin-left:auto;display:flex;gap:22px;font-size:15px}nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#fff;text-decoration:none;font:600 16px var(--b);padding:14px 22px;border-radius:999px;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{padding:10px 16px;font-size:14.5px}
+.hero{position:relative;overflow:hidden;padding:96px 0 88px;background:radial-gradient(circle at 85% 20%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 55%),var(--soft)}
+.hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent 40%,#000);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;font:600 13px var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:18px}
+h1{font:700 clamp(40px,6vw,76px)/1.02 var(--h);letter-spacing:-.02em;margin:0 0 20px}
+.hero p{font-size:clamp(17px,1.5vw,20px);max-width:32em;margin:0 0 30px;color:var(--mute)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ghost{}
+.card{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 50px -25px rgba(0,0,0,.35)}
+.card h3{margin:0 0 12px;font:600 13px var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.card .big{font:700 24px var(--h);text-decoration:none;display:block;margin-bottom:6px}
+.card .row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0;border-top:1px solid var(--line)}
+section{padding:88px 0}
+.sec-h{font:700 clamp(30px,3.6vw,46px)/1.1 var(--h);letter-spacing:-.015em;margin:0 0 12px}
+.sec-p{color:var(--mute);max-width:36em;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{border:1px solid var(--line);border-radius:16px;padding:24px 22px;background:var(--soft);transition:transform .2s,border-color .2s}
+.svc:hover{transform:translateY(-3px);border-color:var(--ac)}
+.svc b{display:block;font:600 19px var(--b);margin-bottom:4px}.svc span{color:var(--mute);font-size:15px}
+.svc i{display:block;width:34px;height:3px;background:var(--ac);border-radius:2px;margin-bottom:18px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about .ph{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.about .fact{font:700 clamp(28px,3vw,40px)/1.15 var(--h);letter-spacing:-.01em;margin:0 0 18px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.quote{background:var(--soft);border-radius:16px;padding:26px;font-size:17px}.quote small{display:block;margin-top:14px;color:var(--mute);font-size:14px}
+.visit{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:stretch}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:320px}.map iframe{width:100%;height:100%;min-height:320px;border:0;filter:none}
+.band{background:var(--ac);color:#fff;border-radius:24px;padding:56px 44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.band h2{font:700 clamp(28px,3.4vw,44px)/1.1 var(--h);margin:0;max-width:16em}
+.band .btn{background:#fff;color:#111}
+footer{padding:40px 0 110px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.callbar{display:none}
+@media(max-width:820px){
+  nav{display:none}header .btn{margin-left:auto}
+  .hero{padding:64px 0}.hero .wrap,.about,.visit{grid-template-columns:1fr}
+  .grid,.gal{grid-template-columns:1fr 1fr}section{padding:64px 0}
+  .band{padding:40px 26px}
+  .callbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+  .callbar .btn{flex:1;justify-content:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+}
+@media(max-width:480px){.grid,.gal{grid-template-columns:1fr}}
+</style></head><body>
+<div class="demo">Preview made for <b>Madd Cutts Barbershop</b> by SlopSoftware · not live yet</div>
+<header><div class="wrap">
+  <a class="logo" href="#top">Madd Cutts Barbershop</a>
+  <nav><a href="#services">Services</a><a href="#about">About</a><a href="#visit">Hours &amp; location</a></nav>
+  <a class="btn sm" href="tel:+15856231235">Call (585) 623-1235</a>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="eyebrow">Hairdresser · Rochester</span>
+    <h1>Walk out feeling like yourself, only better.</h1>
+    <p>A relaxed chair, a stylist who listens, and a look you will love.</p>
+    <div class="ctas"><a class="btn" href="tel:+15856231235">Book an appointment</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=613%20Hudson%20Avenue%2C%20Rochester" target="_blank" rel="noopener">Get directions</a></div>
+  </div>
+  <div class="card">
+    <h3>Get in touch</h3>
+    <a class="big" href="tel:+15856231235">(585) 623-1235</a>
+    <div style="color:var(--mute);font-size:15px;margin-bottom:14px">613 Hudson Avenue, Rochester</div>
+    
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2 class="sec-h">What we do</h2>
+  <p class="sec-p">Not sure what you need? Call and ask. We'll point you in the right direction.</p>
+  <div class="grid"><div class="svc"><i></i><b>Cuts &amp; styling</b></div><div class="svc"><i></i><b>Color</b></div><div class="svc"><i></i><b>Highlights</b></div><div class="svc"><i></i><b>Treatments</b></div><div class="svc"><i></i><b>Brows &amp; lashes</b></div><div class="svc"><i></i><b>Special occasions</b></div></div>
+</div></section>
+
+<section id="about" style="background:var(--soft)"><div class="wrap about">
+  <div><p class="fact">Madd Cutts Barbershop</p><p style="color:var(--mute);margin:0 0 26px">Madd Cutts Barbershop serves Rochester and the neighborhoods around it. Call, stop by, or send a message and a real person will help you out.</p>
+    <a class="btn" href="tel:+15856231235">Book an appointment</a></div>
+  <div class="card"><h3>Why people call us</h3><div class="row"><span>Real people answer the phone</span><span style="color:var(--ac)">●</span></div><div class="row"><span>Straight answers, no runaround</span><span style="color:var(--ac)">●</span></div><div class="row"><span>Right here in Rochester</span><span style="color:var(--ac)">●</span></div></div>
+</div></section>
+
+
+
+
+
+<section id="visit"><div class="wrap">
+  <h2 class="sec-h">Hours &amp; location</h2><p class="sec-p">613 Hudson Avenue, Rochester</p>
+  <div class="visit">
+    <div class="card" style="box-shadow:none">
+      <h3>Hours</h3>
+      <div class="row"><span>Call for hours</span><span></span></div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn sm" href="tel:+15856231235">Call now</a><a class="btn sm ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=613%20Hudson%20Avenue%2C%20Rochester" target="_blank" rel="noopener">Directions</a>
+      </div>
+      
+    </div>
+    <div class="map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-77.6109649,43.1685348,-77.5869649,43.1825348&amp;layer=mapnik&amp;marker=43.1755348,-77.5989649" loading="lazy" title="Map"></iframe></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="band">
+  <h2>Ready when you are. Let's get it taken care of.</h2>
+  <a class="btn" href="tel:+15856231235">Book an appointment</a>
+</div></div></section>
+
+<footer><div class="wrap"><span>© 2026 Madd Cutts Barbershop · Rochester</span><span>Site by SlopSoftware</span></div></footer>
+<div class="callbar"><a class="btn" href="tel:+15856231235">Call now</a><a class="btn ghost" style="background:var(--bg)" href="https://www.google.com/maps/dir/?api=1&amp;destination=613%20Hudson%20Avenue%2C%20Rochester" target="_blank" rel="noopener">Directions</a></div>
+</body></html>
